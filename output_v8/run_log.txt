@@ -1,0 +1,100 @@
+=== Trading bot — historicka simulace 2020 -> dnes (walk-forward, bez lookaheadu) ===
+Obdobi obchodovani: 2020-01-01 -> 2026-12-15  (warmup od 2019-01-01)
+Stahuji data (verejna API, bez klicu)...
+  OK: 5 krypto symbolu, 2906 dennich svicek (2019-01-01 -> 2026-12-15)
+  ROG.SW: nedostupne (HTTP 404) — vynechano
+  OK: akcie/ETF SPY, QQQ, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, JPM, LLY, V, XOM, COST, WMT, NFLX, AMD, SHEL.L, AZN.L, HSBA.L, ULVR.L, BP.L, ASML.AS, SAP.DE, MC.PA, NESN.SW, NOVO-B.CO, SIE.DE, ALV.DE, BMW.DE, MBG.DE, DTE.DE, BAS.DE, OR.PA, TTE.PA, AIR.PA, SU.PA, SAN.PA, BNP.PA, INGA.AS, PRX.AS, ROG.SW, NOVN.SW, UBSG.SW, CFR.SW, DSV.CO, ENI.MI, ISP.MI, SAN.MC, ITX.MC, 7203.T, 2330.TW, 005930.KS, 0700.HK, 9988.HK, 6758.T, 8306.T, 9984.T, 6861.T, 6501.T, 8035.T, 7974.T, 2317.TW, 2454.TW, 000660.KS, 035420.KS, 207940.KS, 105560.KS, 3690.HK, 1810.HK, 1299.HK, 0388.HK, RELIANCE.NS, TCS.NS, INFY.NS, HDFCBANK.NS, BHP.AX, CBA.AX, EZU, EWJ, EWY, FXI, IWM, DIA, EEM, VWO, INDA, EWZ, EWU, EWG, EWT, KWEB
+  Futures BTC/USDT:200327 nedostupné (HTTP 404)
+  Futures BTC/USDT:200626 nedostupné (HTTP 404)
+  Futures BTC/USDT:200925 nedostupné (HTTP 404)
+  Futures BTC/USDT:201225 nedostupné (HTTP 404)
+  OK: kvartální futures — 23 kontraktu (2021-03-26 -> 2026-09-25)
+  Pár XRP/BNB vynechán (data jen do 2026-07-24)
+  OK: krizove pary ETH/BTC, SOL/BTC, BNB/BTC, XRP/BTC, SOL/ETH, BNB/ETH, XRP/ETH — triangular aktivní
+  Funding rates (BTC/USDT): OK, 2572 dni (2019-12-01 -> 2026-12-15)
+
+========== VYSLEDEK SIMULACE ==========
+Obdobi:  2020-01-01 -> 2026-12-14  (2540 dni)
+Kapital: 30 000,00 USDT -> 120 954,03 USDT
+Vynos:   303.18 %   (anualizovane 22.18 %)
+Max DD:  -38.03 %   Sharpe: 1.08
+Obchodu: 633   (win rate 46 %)
+Kill switch: 15x (2020-02-27, 2021-05-19, 2021-09-20, 2021-11-18, 2022-02-24, 2022-05-06, 2022-08-26, 2024-01-07, 2024-04-17, 2024-08-02, 2024-12-30, 2025-04-03, 2026-03-04, 2026-07-17, 2026-10-29)
+Vypnute strategie: pairs, rsi
+
+Roky:
+  2020:   59.96 %   maxDD  -13.69 %   (53 obchodu)
+  2021:   59.12 %   maxDD  -25.50 %   (89 obchodu)
+  2022:  -27.52 %   maxDD  -28.55 %   (138 obchodu)
+  2023:   63.71 %   maxDD   -7.85 %   (58 obchodu)
+  2024:   -0.11 %   maxDD  -16.46 %   (116 obchodu)
+  2025:   13.02 %   maxDD  -11.09 %   (75 obchodu)
+  2026:   18.25 %   maxDD  -13.76 %   (104 obchodu)
+
+Vybrane pary: zadne (zadny par neprosel testem p<0.05)
+
+Vysledky podle strategie:
+  Donchian breakout     30 864,53 USDT   (187 obchodu)
+  Momentum rotace       29 665,73 USDT   (107 obchodu)
+  EMA cross             24 853,83 USDT   (161 obchodu)
+  Squeeze                3 994,44 USDT   (115 obchodu)
+  Funding carry          1 354,65 USDT   (38 obchodu)
+  Basis (futures)          787,62 USDT   (22 obchodu)
+  Triangular                18,22 USDT   (3 obchodu)
+
+Triangular skener: max denni prilezitost 1.14 % (2020-12-23), nad prahem 3 dni
+
+Otevrene pozice na konci (10):
+  momentum WMT                  od 2026-11-28  open PnL -736,99 USDT
+  momentum SAN.PA               od 2026-11-28  open PnL 41,53 USDT
+  momentum HDFCBANK.NS          od 2026-11-28  open PnL 175,62 USDT
+  ema      6861.T               od 2026-12-03  open PnL -493,76 USDT
+  breakout BTC/USDT             od 2026-12-03  open PnL 650,87 USDT
+  ema      6501.T               od 2026-12-04  open PnL -356,18 USDT
+  breakout ETH/USDT             od 2026-12-04  open PnL 98,48 USDT
+  breakout SOL/USDT             od 2026-12-04  open PnL 142,30 USDT
+  ema      INFY.NS              od 2026-12-11  open PnL -99,59 USDT
+  breakout NVDA                 od 2026-12-14  open PnL -7,26 USDT
+
+Equity krivka:
+  ▁▁▁▁▁▁▁▁▁▁▂▂▃▃▅▄▃▄▄▄▄▄▄▃▃▃▃▃▂▂▃▂▃▃▃▃▃▃▃▃▃▄▅▅▆▅▅▆▅▅▅▅▅▅▅▄▅▅▅▅▅▆▆▆▇▆▇█████▇
+
+Udalosti:
+  2020-02-05: denní ztráta -2.21 % — nové vstupy zablokovány
+  2020-02-10: nedostatek hotovosti pro ema ETH/USDT (2001 > 992)
+  2020-02-13: nedostatek hotovosti pro breakout 0700.HK (2089 > 658)
+  2020-02-19: nedostatek hotovosti pro ema DTE.DE (2149 > 675)
+  2020-02-19: nedostatek hotovosti pro ema SAN.MC (2149 > 675)
+  2020-02-24: denní ztráta -4.43 % — nové vstupy zablokovány
+  2020-02-25: denní ztráta -2.28 % — nové vstupy zablokovány
+  2020-02-26: denní ztráta -1.90 % — nové vstupy zablokovány
+  2020-02-27: KILL SWITCH — pokles -10 % od maxima, pauza 30 dni
+  2020-05-01: denní ztráta -1.79 % — nové vstupy zablokovány
+  2020-05-13: nedostatek hotovosti pro ema BTC/USDT (1968 > 1599)
+  2020-05-13: nedostatek hotovosti pro ema GOOGL (1968 > 1599)
+  2020-05-13: nedostatek hotovosti pro squeeze ETH/USDT (1640 > 1599)
+  2020-05-14: nedostatek hotovosti pro squeeze ETH/USDT (1634 > 1599)
+  2020-05-15: nedostatek hotovosti pro squeeze ETH/USDT (1643 > 1600)
+  2020-05-16: nedostatek hotovosti pro ema 1810.HK (1972 > 1600)
+  2020-05-16: nedostatek hotovosti pro squeeze ETH/USDT (1643 > 1600)
+  2020-05-17: nedostatek hotovosti pro squeeze ETH/USDT (1643 > 1601)
+  2020-05-18: nedostatek hotovosti pro breakout SPY (1994 > 1601)
+  2020-05-18: nedostatek hotovosti pro squeeze ETH/USDT (1662 > 1601)
+  2020-05-19: nedostatek hotovosti pro breakout ASML.AS (2002 > 1601)
+  2020-05-19: nedostatek hotovosti pro squeeze ETH/USDT (1668 > 1601)
+  2020-05-20: nedostatek hotovosti pro breakout SPY (2041 > 1602)
+  2020-05-20: nedostatek hotovosti pro breakout ASML.AS (2041 > 1602)
+  2020-05-20: nedostatek hotovosti pro squeeze ETH/USDT (1700 > 1602)
+  ... (+1450 dalších)
+  2026-10-10: nedostatek hotovosti pro squeeze NVDA (6664 > 5517)
+  2026-10-11: nedostatek hotovosti pro squeeze BTC/USDT (6708 > 5517)
+  2026-10-11: nedostatek hotovosti pro squeeze NVDA (6708 > 5517)
+  2026-10-12: denní ztráta -1.94 % — nové vstupy zablokovány
+  2026-10-13: nedostatek hotovosti pro squeeze BTC/USDT (6653 > 5517)
+  2026-10-13: nedostatek hotovosti pro squeeze NVDA (6653 > 5517)
+  2026-10-14: denní ztráta -2.14 % — nové vstupy zablokovány
+  2026-10-22: denní ztráta -2.17 % — nové vstupy zablokovány
+  2026-10-26: denní ztráta -1.59 % — nové vstupy zablokovány
+  2026-10-29: KILL SWITCH — pokles -10 % od maxima, pauza 30 dni
+
+Vystupy: output/equity.csv, output/trades.csv

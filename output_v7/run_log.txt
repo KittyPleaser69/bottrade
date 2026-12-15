@@ -1,0 +1,116 @@
+=== Trading bot — historicka simulace 2020 -> dnes (walk-forward, bez lookaheadu) ===
+Obdobi obchodovani: 2020-01-01 -> 2026-12-15  (warmup od 2019-01-01)
+Stahuji data (verejna API, bez klicu)...
+  OK: 5 krypto symbolu, 2906 dennich svicek (2019-01-01 -> 2026-12-15)
+  Stooq selhal pro SPY (fetch failed) -> Yahoo
+  Stooq selhal pro QQQ (fetch failed) -> Yahoo
+  Stooq selhal pro AAPL (fetch failed) -> Yahoo
+  Stooq selhal pro MSFT (fetch failed) -> Yahoo
+  Stooq selhal pro NVDA (fetch failed) -> Yahoo
+  Stooq selhal pro AMZN (fetch failed) -> Yahoo
+  Stooq selhal pro ASML.AS (fetch failed) -> Yahoo
+  Stooq selhal pro SAP.DE (fetch failed) -> Yahoo
+  Stooq selhal pro MC.PA (fetch failed) -> Yahoo
+  Stooq selhal pro NESN.SW (fetch failed) -> Yahoo
+  Stooq selhal pro NOVO-B.CO (fetch failed) -> Yahoo
+  Stooq selhal pro 7203.T (fetch failed) -> Yahoo
+  Stooq selhal pro 2330.TW (fetch failed) -> Yahoo
+  Stooq selhal pro 005930.KS (fetch failed) -> Yahoo
+  Stooq selhal pro 0700.HK (fetch failed) -> Yahoo
+  Stooq selhal pro 9988.HK (fetch failed) -> Yahoo
+  Stooq selhal pro EZU (fetch failed) -> Yahoo
+  Stooq selhal pro EWJ (fetch failed) -> Yahoo
+  Stooq selhal pro EWY (fetch failed) -> Yahoo
+  Stooq selhal pro FXI (fetch failed) -> Yahoo
+  OK: akcie/ETF SPY, QQQ, AAPL, MSFT, NVDA, AMZN, ASML.AS, SAP.DE, MC.PA, NESN.SW, NOVO-B.CO, 7203.T, 2330.TW, 005930.KS, 0700.HK, 9988.HK, EZU, EWJ, EWY, FXI
+  Futures BTC/USDT:200327 nedostupné (HTTP 404)
+  Futures BTC/USDT:200626 nedostupné (HTTP 404)
+  Futures BTC/USDT:200925 nedostupné (HTTP 404)
+  Futures BTC/USDT:201225 nedostupné (HTTP 404)
+  OK: kvartální futures — 23 kontraktu (2021-03-26 -> 2026-09-25)
+  Pár XRP/BNB vynechán (data jen do 2026-07-24)
+  OK: krizove pary ETH/BTC, SOL/BTC, BNB/BTC, XRP/BTC, SOL/ETH, BNB/ETH, XRP/ETH — triangular aktivní
+  Funding rates (BTC/USDT): OK, 2572 dni (2019-12-01 -> 2026-12-15)
+
+========== VYSLEDEK SIMULACE ==========
+Obdobi:  2020-01-01 -> 2026-12-14  (2540 dni)
+Kapital: 30 000,00 USDT -> 182 883,70 USDT
+Vynos:   509.61 %   (anualizovane 29.66 %)
+Max DD:  -33.89 %   Sharpe: 1.21
+Obchodu: 572   (win rate 45 %)
+Kill switch: 16x (2020-03-08, 2020-09-05, 2021-02-25, 2021-05-19, 2021-09-20, 2021-11-18, 2022-04-06, 2022-08-29, 2023-03-10, 2024-01-07, 2024-04-16, 2024-12-30, 2025-04-07, 2026-03-15, 2026-07-28, 2026-11-02)
+Vypnute strategie: pairs, rsi
+
+Roky:
+  2020:   66.00 %   maxDD  -12.16 %   (57 obchodu)
+  2021:  120.57 %   maxDD  -24.83 %   (86 obchodu)
+  2022:  -20.77 %   maxDD  -21.65 %   (94 obchodu)
+  2023:   56.70 %   maxDD  -12.65 %   (83 obchodu)
+  2024:   12.06 %   maxDD  -14.37 %   (93 obchodu)
+  2025:   19.11 %   maxDD  -11.07 %   (74 obchodu)
+  2026:    0.47 %   maxDD  -16.89 %   (85 obchodu)
+
+Vybrane pary: zadne (zadny par neprosel testem p<0.05)
+
+Vysledky podle strategie:
+  Donchian breakout     62 610,19 USDT   (166 obchodu)
+  Momentum rotace       50 590,01 USDT   (124 obchodu)
+  EMA cross             34 976,31 USDT   (68 obchodu)
+  Funding carry          1 781,46 USDT   (43 obchodu)
+  Basis (futures)        1 141,49 USDT   (25 obchodu)
+  Squeeze                1 081,35 USDT   (143 obchodu)
+  Triangular                19,85 USDT   (3 obchodu)
+
+Triangular skener: max denni prilezitost 1.14 % (2020-12-23), nad prahem 3 dni
+
+Otevrene pozice na konci (7):
+  momentum NESN.SW              od 2026-12-02  open PnL -49,91 USDT
+  momentum 7203.T               od 2026-12-02  open PnL 143,14 USDT
+  momentum AAPL                 od 2026-12-02  open PnL -728,67 USDT
+  breakout BTC/USDT             od 2026-12-03  open PnL 968,99 USDT
+  breakout ETH/USDT             od 2026-12-04  open PnL 147,44 USDT
+  breakout SOL/USDT             od 2026-12-04  open PnL 213,04 USDT
+  breakout NVDA                 od 2026-12-14  open PnL -10,98 USDT
+
+Equity krivka:
+  ▁▁▁▁▁▁▁▁▁▁▁▂▃▃▅▄▄▄▄▄▄▄▄▄▄▄▄▃▃▃▃▃▃▃▃▃▃▃▃▃▃▄▅▅▆▆▆▆▆▆▆▆▆▆▆▅▅▅▆▇▇▇▇▇██████▇▇▇
+
+Udalosti:
+  2020-02-15: denní ztráta -1.63 % — nové vstupy zablokovány
+  2020-02-24: denní ztráta -2.95 % — nové vstupy zablokovány
+  2020-02-25: denní ztráta -2.44 % — nové vstupy zablokovány
+  2020-02-26: denní ztráta -1.51 % — nové vstupy zablokovány
+  2020-02-27: denní ztráta -1.54 % — nové vstupy zablokovány
+  2020-03-08: KILL SWITCH — pokles -10 % od maxima, pauza 30 dni
+  2020-05-10: denní ztráta -2.09 % — nové vstupy zablokovány
+  2020-05-21: denní ztráta -1.76 % — nové vstupy zablokovány
+  2020-06-02: denní ztráta -1.62 % — nové vstupy zablokovány
+  2020-06-09: nedostatek hotovosti pro ema 2330.TW (1978 > 1299)
+  2020-06-10: nedostatek hotovosti pro ema MC.PA (2008 > 1299)
+  2020-06-11: denní ztráta -5.32 % — nové vstupy zablokovány
+  2020-06-12: nedostatek hotovosti pro ema EWJ (1925 > 1300)
+  2020-06-14: nedostatek hotovosti pro squeeze BTC/USDT (1596 > 1301)
+  2020-06-15: nedostatek hotovosti pro squeeze BTC/USDT (1613 > 1301)
+  2020-06-16: nedostatek hotovosti pro ema EWY (1958 > 1301)
+  2020-06-16: nedostatek hotovosti pro squeeze BTC/USDT (1631 > 1301)
+  2020-06-17: nedostatek hotovosti pro squeeze BTC/USDT (1637 > 1295)
+  2020-06-18: nedostatek hotovosti pro squeeze BTC/USDT (1633 > 1295)
+  2020-06-19: nedostatek hotovosti pro squeeze BTC/USDT (1632 > 1295)
+  2020-06-20: nedostatek hotovosti pro ema 005930.KS (1960 > 1295)
+  2020-06-20: nedostatek hotovosti pro squeeze BTC/USDT (1633 > 1295)
+  2020-06-21: nedostatek hotovosti pro squeeze BTC/USDT (1630 > 1295)
+  2020-06-21: nedostatek hotovosti pro carry BTC/USDT (1630 > 1295)
+  2020-06-22: nedostatek hotovosti pro squeeze BTC/USDT (1673 > 1295)
+  ... (+230 dalších)
+  2026-07-28: KILL SWITCH — pokles -10 % od maxima, pauza 30 dni
+  2026-09-15: denní ztráta -2.19 % — nové vstupy zablokovány
+  2026-09-23: denní ztráta -1.77 % — nové vstupy zablokovány
+  2026-10-07: denní ztráta -2.29 % — nové vstupy zablokovány
+  2026-10-08: denní ztráta -2.60 % — nové vstupy zablokovány
+  2026-10-12: denní ztráta -2.15 % — nové vstupy zablokovány
+  2026-10-14: denní ztráta -1.92 % — nové vstupy zablokovány
+  2026-10-22: denní ztráta -1.70 % — nové vstupy zablokovány
+  2026-10-29: denní ztráta -2.14 % — nové vstupy zablokovány
+  2026-11-02: KILL SWITCH — pokles -10 % od maxima, pauza 30 dni
+
+Vystupy: output/equity.csv, output/trades.csv

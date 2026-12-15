@@ -1,0 +1,634 @@
+sid,strategy,asset,dir,opened,closed,reason,pnl_usdt,funding_usdt,alloc_usdt
+1,squeeze,BTC/USDT,short,2020-01-01,2020-01-07,stop-loss,-120.02,0.00,900.45
+8,squeeze,ETH/USDT,short,2020-01-04,2020-01-12,stop-loss,-84.44,0.00,897.90
+10,squeeze,QQQ,long,2020-01-06,2020-01-17,squeeze vybití (pctl 0.87),49.59,0.00,1494.91
+5,breakout,ASML.AS,long,2020-01-02,2020-01-27,exit (20d low),-74.15,0.00,1803.51
+12,breakout,0700.HK,long,2020-01-10,2020-01-30,exit (20d low),-112.16,0.00,1808.26
+2,breakout,SPY,long,2020-01-02,2020-01-31,exit (20d low),-22.78,0.00,1803.51
+7,squeeze,NVDA,long,2020-01-03,2020-02-12,squeeze vybití (pctl 0.81),226.17,0.00,1497.55
+21,breakout,SPY,long,2020-02-06,2020-02-24,exit (20d low),-73.27,0.00,1953.50
+3,breakout,QQQ,long,2020-01-02,2020-02-24,exit (20d low),38.10,0.00,1803.51
+4,breakout,GOOGL,long,2020-01-02,2020-02-24,exit (20d low),61.84,0.00,1803.51
+14,breakout,BTC/USDT,long,2020-01-14,2020-02-26,exit (20d low),-10.62,0.00,1831.21
+6,breakout,TSLA,long,2020-01-03,2020-02-27,kill switch (max drawdown),949.04,0.00,1797.06
+9,carry,BTC/USDT,hedge,2020-01-04,2020-02-27,kill switch (max drawdown),82.86,91.38,2993.74
+11,breakout,NVDA,long,2020-01-09,2020-02-27,kill switch (max drawdown),65.81,0.00,1812.58
+13,ema,9984.T,long,2020-01-13,2020-02-27,kill switch (max drawdown),129.64,0.00,1831.38
+15,ema,INFY.NS,long,2020-01-22,2020-02-27,kill switch (max drawdown),12.73,0.00,1842.68
+16,ema,BTC/USDT,long,2020-01-30,2020-02-27,kill switch (max drawdown),-139.17,0.00,1848.04
+17,breakout,ETH/USDT,long,2020-01-30,2020-02-27,kill switch (max drawdown),424.44,0.00,1848.04
+18,momentum,TSLA,long,2020-02-01,2020-02-27,kill switch (max drawdown),92.90,0.00,2289.74
+19,momentum,AMD,long,2020-02-01,2020-02-27,kill switch (max drawdown),-152.09,0.00,2289.74
+20,momentum,1810.HK,long,2020-02-01,2020-02-27,kill switch (max drawdown),266.61,0.00,2289.74
+22,breakout,ASML.AS,long,2020-02-06,2020-02-27,kill switch (max drawdown),-177.96,0.00,1953.50
+23,ema,PRX.AS,long,2020-02-12,2020-02-27,kill switch (max drawdown),-195.41,0.00,2072.52
+26,momentum,NVDA,long,2020-03-28,2020-04-01,mimo výběr (měsíční rotace),-96.40,0.00,2345.17
+28,carry,BTC/USDT,hedge,2020-04-11,2020-04-14,funding negativní (-0.0003 %),-7.17,0.68,3146.31
+24,momentum,TSLA,long,2020-03-28,2020-05-01,mimo výběr (měsíční rotace),842.84,0.00,2345.17
+27,momentum,NOVO-B.CO,long,2020-04-01,2020-05-01,mimo výběr (měsíční rotace),85.40,0.00,2329.87
+38,ema,ETH/USDT,long,2020-05-03,2020-05-10,stop-loss,-212.54,0.00,1949.33
+39,breakout,BTC/USDT,long,2020-05-07,2020-05-10,stop-loss,-256.59,0.00,1986.71
+34,carry,BTC/USDT,hedge,2020-04-26,2020-05-28,funding negativní (-0.0008 %),9.43,19.05,3285.16
+25,momentum,NFLX,long,2020-03-28,2020-06-01,mimo výběr (měsíční rotace),443.42,0.00,2345.17
+46,breakout,BTC/USDT,long,2020-06-01,2020-06-26,stop-loss,-212.94,0.00,2037.63
+42,breakout,GOOGL,long,2020-05-08,2020-06-26,exit (20d low),-37.17,0.00,1988.27
+47,breakout,ETH/USDT,long,2020-06-01,2020-06-27,stop-loss,-229.45,0.00,2037.63
+48,squeeze,ETH/USDT,long,2020-06-27,2020-07-27,squeeze vybití (pctl 0.81),794.51,0.00,1754.94
+51,squeeze,BTC/USDT,long,2020-06-29,2020-08-01,squeeze vybití (pctl 0.82),492.77,0.00,1760.36
+36,ema,SAN.PA,long,2020-04-27,2020-09-01,stop-loss,-208.09,0.00,1995.21
+52,breakout,BTC/USDT,long,2020-07-27,2020-09-03,exit (20d low),-197.11,0.00,2364.51
+53,breakout,ETH/USDT,long,2020-08-01,2020-09-05,stop-loss,-329.22,0.00,2404.24
+37,breakout,QQQ,long,2020-04-29,2020-09-08,exit (20d low),455.12,0.00,1987.80
+49,carry,BTC/USDT,hedge,2020-06-27,2020-09-16,funding negativní (-0.0028 %),78.45,88.54,3509.01
+55,ema,BAS.DE,long,2020-09-16,2020-09-25,stop-loss,-252.82,0.00,2451.49
+57,carry,BTC/USDT,hedge,2020-09-27,2020-10-06,funding negativní (-0.0021 %),-6.50,3.34,3985.31
+40,breakout,NVDA,long,2020-05-07,2020-10-26,exit (20d low),1428.47,0.00,1986.71
+56,ema,CFR.SW,long,2020-09-16,2020-10-28,stop-loss,-264.00,0.00,2451.49
+32,ema,AZN.L,long,2020-04-18,2020-10-30,death cross,-56.22,0.00,1971.49
+60,carry,BTC/USDT,hedge,2020-10-26,2020-10-30,funding negativní (-0.0048 %),-9.61,0.85,4079.20
+59,squeeze,NVDA,long,2020-10-26,2020-11-08,squeeze vybití (pctl 0.87),213.79,0.00,2040.11
+31,breakout,0700.HK,long,2020-04-17,2020-11-11,exit (20d low),672.70,0.00,1971.67
+58,momentum,TSLA,long,2020-10-01,2020-12-01,mimo výběr (měsíční rotace),919.08,0.00,3054.52
+61,momentum,1810.HK,long,2020-11-01,2020-12-01,mimo výběr (měsíční rotace),554.81,0.00,2997.74
+62,momentum,3690.HK,long,2020-11-01,2020-12-01,mimo výběr (měsíční rotace),1.39,0.00,2997.74
+70,triarb,BTC->XRP->ETH->BTC,instant,2020-12-23,2020-12-23,cyklus +1.139 %,12.80,0.00,0.00
+71,triarb,BTC->XRP->ETH->BTC,instant,2021-01-04,2021-01-04,cyklus +0.576 %,2.45,0.00,0.00
+69,squeeze,QQQ,long,2020-12-01,2021-01-11,time stop (bez pohybu),73.55,0.00,2228.01
+66,breakout,SPY,long,2020-12-01,2021-01-29,exit (20d low),21.49,0.00,2673.62
+73,squeeze,SOL/USDT,long,2021-01-29,2021-02-04,squeeze vybití (pctl 0.91),1656.74,0.00,2478.18
+67,breakout,QQQ,long,2020-12-01,2021-02-22,exit (20d low),158.71,0.00,2673.62
+72,squeeze,QQQ,long,2021-01-12,2021-02-22,time stop (bez pohybu),60.06,0.00,2495.97
+68,breakout,ASML.AS,long,2020-12-01,2021-03-04,exit (20d low),440.61,0.00,2673.62
+77,squeeze,SOL/USDT,long,2021-03-13,2021-03-16,stop-loss,-343.06,0.00,3079.26
+75,basis,BTC/USDT@basis,hedge,2021-02-22,2021-03-26,expirace 2021-03-26,211.17,0.00,6040.30
+78,squeeze,SOL/USDT,long,2021-03-16,2021-04-08,squeeze vybití (pctl 0.81),2909.71,0.00,3002.32
+81,squeeze,BTC/USDT,long,2021-04-08,2021-04-22,stop-loss,-415.62,0.00,3690.03
+45,ema,RELIANCE.NS,long,2020-05-11,2021-04-23,death cross,427.85,0.00,1985.12
+83,triarb,USDT->BTC->SOL->USDT,instant,2021-05-12,2021-05-12,cyklus +0.540 %,2.97,0.00,0.00
+41,ema,PRX.AS,long,2020-05-08,2021-05-13,death cross,261.49,0.00,1988.27
+65,breakout,BTC/USDT,long,2020-11-12,2021-05-17,exit (20d low),4157.41,0.00,2497.88
+29,ema,7974.T,long,2020-04-13,2021-05-19,kill switch (max drawdown),783.82,0.00,1919.63
+30,ema,AAPL,long,2020-04-15,2021-05-19,kill switch (max drawdown),1466.84,0.00,1960.25
+33,ema,6861.T,long,2020-04-23,2021-05-19,kill switch (max drawdown),788.11,0.00,1964.90
+35,ema,QQQ,long,2020-04-27,2021-05-19,kill switch (max drawdown),981.72,0.00,1995.21
+43,ema,2454.TW,long,2020-05-10,2021-05-19,kill switch (max drawdown),2520.82,0.00,1962.11
+44,ema,META,long,2020-05-11,2021-05-19,kill switch (max drawdown),926.26,0.00,1985.12
+50,ema,INFY.NS,long,2020-06-29,2021-05-19,kill switch (max drawdown),1735.69,0.00,2112.43
+54,ema,6501.T,long,2020-09-12,2021-05-19,kill switch (max drawdown),1102.23,0.00,2417.61
+63,carry,BTC/USDT,hedge,2020-11-08,2021-05-19,kill switch (max drawdown),557.40,578.48,4307.13
+64,ema,CBA.AX,long,2020-11-11,2021-05-19,kill switch (max drawdown),745.51,0.00,2480.12
+74,breakout,SOL/USDT,long,2021-02-04,2021-05-19,kill switch (max drawdown),14300.15,0.00,3218.38
+76,momentum,BNB/USDT,long,2021-03-01,2021-05-19,kill switch (max drawdown),1382.57,0.00,4471.53
+79,ema,NESN.SW,long,2021-04-08,2021-05-19,kill switch (max drawdown),30.78,0.00,4428.04
+80,basis,BTC/USDT@basis,hedge,2021-04-08,2021-05-19,kill switch (max drawdown),132.80,0.00,7378.22
+82,ema,SAP.DE,long,2021-04-23,2021-05-19,kill switch (max drawdown),-305.36,0.00,4763.17
+84,squeeze,SOL/USDT,long,2021-05-18,2021-05-19,kill switch (max drawdown),-1635.24,0.00,4339.45
+88,carry,BTC/USDT,hedge,2021-06-18,2021-06-21,funding negativní (-0.0019 %),-15.93,0.36,7105.97
+86,momentum,XRP/USDT,long,2021-06-18,2021-07-01,mimo výběr (měsíční rotace),-936.67,0.00,5330.81
+96,carry,BTC/USDT,hedge,2021-06-30,2021-07-04,funding negativní (-0.0018 %),-16.01,1.82,7101.33
+94,ema,3690.HK,long,2021-06-28,2021-07-05,stop-loss,-543.26,0.00,4204.37
+103,squeeze,SOL/USDT,long,2021-07-11,2021-07-13,stop-loss,-340.23,0.00,3494.56
+106,squeeze,SOL/USDT,long,2021-07-14,2021-07-15,stop-loss,-322.37,0.00,3479.94
+107,squeeze,NVDA,long,2021-07-14,2021-07-16,stop-loss,-304.28,0.00,3479.94
+95,breakout,NVDA,long,2021-06-28,2021-07-16,exit (20d low),-395.17,0.00,4204.37
+90,breakout,SPY,long,2021-06-25,2021-07-19,exit (20d low),-28.16,0.00,4124.30
+104,carry,BTC/USDT,hedge,2021-07-12,2021-07-20,funding negativní (-0.0041 %),-14.13,2.19,7023.74
+102,squeeze,BTC/USDT,short,2021-07-07,2021-07-26,stop-loss,-215.19,0.00,2114.23
+85,momentum,SOL/USDT,long,2021-06-18,2021-08-01,mimo výběr (měsíční rotace),-399.21,0.00,5330.81
+97,momentum,6501.T,long,2021-07-01,2021-08-01,mimo výběr (měsíční rotace),-89.73,0.00,5285.90
+108,squeeze,QQQ,long,2021-07-17,2021-08-27,time stop (bez pohybu),161.74,0.00,3340.57
+116,squeeze,NVDA,long,2021-08-07,2021-08-28,squeeze vybití (pctl 0.81),391.56,0.00,3621.14
+87,momentum,NVDA,long,2021-06-18,2021-09-01,mimo výběr (měsíční rotace),1068.24,0.00,5330.81
+113,momentum,LLY,long,2021-08-01,2021-09-01,mimo výběr (měsíční rotace),281.74,0.00,5225.32
+101,breakout,0700.HK,short,2021-07-05,2021-09-02,exit (20d high),286.79,0.00,2817.22
+118,squeeze,BTC/USDT,long,2021-08-28,2021-09-10,stop-loss,-323.67,0.00,3787.24
+119,ema,2317.TW,long,2021-09-01,2021-09-11,death cross,-139.61,0.00,4662.75
+109,breakout,SPY,long,2021-07-23,2021-09-17,exit (20d low),1.28,0.00,4091.55
+121,ema,VWO,long,2021-09-11,2021-09-19,death cross,-116.45,0.00,4956.65
+89,breakout,QQQ,long,2021-06-22,2021-09-20,kill switch (max drawdown),199.99,0.00,4080.47
+91,basis,BTC/USDT@basis,hedge,2021-06-25,2021-09-20,kill switch (max drawdown),38.62,0.00,6872.12
+92,ema,TSLA,long,2021-06-26,2021-09-20,kill switch (max drawdown),345.37,0.00,4135.32
+93,ema,AMD,long,2021-06-26,2021-09-20,kill switch (max drawdown),754.70,0.00,4135.32
+98,ema,WMT,long,2021-07-02,2021-09-20,kill switch (max drawdown),66.74,0.00,4245.89
+99,breakout,GOOGL,long,2021-07-02,2021-09-20,kill switch (max drawdown),442.24,0.00,4245.89
+100,ema,NFLX,long,2021-07-04,2021-09-20,kill switch (max drawdown),316.02,0.00,4247.80
+105,breakout,ASML.AS,long,2021-07-13,2021-09-20,kill switch (max drawdown),806.36,0.00,4177.03
+110,carry,BTC/USDT,hedge,2021-07-29,2021-09-20,kill switch (max drawdown),56.49,74.74,6944.28
+111,breakout,BTC/USDT,long,2021-07-30,2021-09-20,kill switch (max drawdown),67.36,0.00,4178.20
+112,momentum,AMD,long,2021-08-01,2021-09-20,kill switch (max drawdown),-243.29,0.00,5225.32
+114,breakout,TSLA,long,2021-08-02,2021-09-20,kill switch (max drawdown),108.64,0.00,4209.95
+115,breakout,ETH/USDT,long,2021-08-04,2021-09-20,kill switch (max drawdown),386.41,0.00,4322.50
+117,breakout,SOL/USDT,long,2021-08-27,2021-09-20,kill switch (max drawdown),2282.59,0.00,4523.81
+120,momentum,SOL/USDT,long,2021-09-01,2021-09-20,kill switch (max drawdown),1140.43,0.00,5828.43
+122,squeeze,NVDA,long,2021-09-18,2021-09-20,kill switch (max drawdown),-159.22,0.00,4101.12
+124,breakout,BTC/USDT,long,2021-10-20,2021-10-27,stop-loss,-534.10,0.00,4540.97
+128,momentum,BTC/USDT,long,2021-10-20,2021-11-01,mimo výběr (měsíční rotace),-453.46,0.00,5676.21
+141,breakout,BTC/USDT,long,2021-11-08,2021-11-16,stop-loss,-584.98,0.00,5165.71
+123,ema,WMT,long,2021-10-20,2021-11-18,kill switch (max drawdown),-101.67,0.00,4540.97
+125,breakout,ETH/USDT,long,2021-10-20,2021-11-18,kill switch (max drawdown),-192.31,0.00,4540.97
+126,momentum,SOL/USDT,long,2021-10-20,2021-11-18,kill switch (max drawdown),568.71,0.00,5676.21
+127,momentum,ETH/USDT,long,2021-10-20,2021-11-18,kill switch (max drawdown),-240.38,0.00,5676.21
+129,basis,BTC/USDT@basis,hedge,2021-10-20,2021-11-18,kill switch (max drawdown),65.27,0.00,7566.39
+130,squeeze,ETH/USDT,long,2021-10-20,2021-11-18,kill switch (max drawdown),-160.26,0.00,3784.14
+131,squeeze,SOL/USDT,long,2021-10-20,2021-11-18,kill switch (max drawdown),379.14,0.00,3784.14
+132,carry,BTC/USDT,hedge,2021-10-20,2021-11-18,kill switch (max drawdown),89.63,106.70,7566.39
+133,breakout,TSLA,long,2021-10-21,2021-11-18,kill switch (max drawdown),1007.89,0.00,4525.72
+134,ema,HSBA.L,long,2021-10-23,2021-11-18,kill switch (max drawdown),30.33,0.00,4571.71
+135,breakout,SPY,long,2021-10-25,2021-11-18,kill switch (max drawdown),131.23,0.00,4680.47
+136,breakout,NVDA,long,2021-10-25,2021-11-18,kill switch (max drawdown),1699.99,0.00,4680.47
+137,breakout,QQQ,long,2021-10-28,2021-11-18,kill switch (max drawdown),197.62,0.00,4650.77
+138,momentum,BNB/USDT,long,2021-11-01,2021-11-18,kill switch (max drawdown),-227.05,0.00,5934.44
+139,squeeze,BTC/USDT,long,2021-11-01,2021-11-18,kill switch (max drawdown),-272.14,0.00,3956.30
+140,breakout,SOL/USDT,long,2021-11-02,2021-11-18,kill switch (max drawdown),-581.19,0.00,4862.36
+142,breakout,ASML.AS,long,2021-11-17,2021-11-18,kill switch (max drawdown),16.77,0.00,4770.14
+145,momentum,BNB/USDT,long,2021-12-18,2022-01-01,mimo výběr (měsíční rotace),-87.93,0.00,5739.20
+155,ema,IWM,long,2022-01-04,2022-01-05,death cross,-170.16,0.00,4628.39
+147,breakout,0700.HK,short,2021-12-20,2022-01-12,stop-loss,-370.14,0.00,3052.51
+146,carry,BTC/USDT,hedge,2021-12-18,2022-01-14,funding negativní (-0.0021 %),9.16,27.20,7650.36
+149,breakout,SPY,long,2021-12-27,2022-01-18,exit (20d low),-215.70,0.00,4650.22
+160,ema,WMT,long,2022-01-14,2022-01-22,death cross,-165.43,0.00,4536.31
+157,ema,INDA,long,2022-01-10,2022-01-26,death cross,-282.85,0.00,4548.29
+148,ema,005930.KS,long,2021-12-24,2022-01-27,stop-loss,-539.49,0.00,4613.45
+162,carry,BTC/USDT,hedge,2022-01-17,2022-01-27,funding negativní (-0.0022 %),-11.18,6.19,7590.45
+151,squeeze,BTC/USDT,short,2021-12-28,2022-01-28,squeeze vybití (pctl 0.82),474.44,0.00,2315.43
+166,breakout,SOL/USDT,short,2022-01-22,2022-02-01,stop-loss,-492.44,0.00,2968.20
+143,momentum,AMD,long,2021-12-18,2022-02-01,mimo výběr (měsíční rotace),-888.27,0.00,5739.20
+144,momentum,CFR.SW,long,2021-12-18,2022-02-01,mimo výběr (měsíční rotace),272.61,0.00,5739.20
+153,momentum,NVDA,long,2022-01-01,2022-02-01,mimo výběr (měsíční rotace),-945.86,0.00,5739.63
+164,breakout,ETH/USDT,short,2022-01-21,2022-02-04,stop-loss,-497.53,0.00,2954.93
+156,breakout,BTC/USDT,short,2022-01-07,2022-02-07,exit (20d high),-172.61,0.00,3041.54
+165,breakout,0700.HK,long,2022-01-21,2022-02-21,exit (20d low),-287.06,0.00,4434.62
+173,carry,BTC/USDT,hedge,2022-02-06,2022-02-22,funding negativní (-0.0006 %),-8.24,8.77,7312.57
+150,ema,EWU,long,2021-12-28,2022-02-24,kill switch (max drawdown),-58.32,0.00,4633.18
+152,basis,BTC/USDT@basis,hedge,2021-12-31,2022-02-24,kill switch (max drawdown),43.49,0.00,7642.53
+154,ema,AIR.PA,long,2022-01-02,2022-02-24,kill switch (max drawdown),-153.92,0.00,4592.05
+158,ema,NOVN.SW,long,2022-01-12,2022-02-24,kill switch (max drawdown),-192.74,0.00,4568.01
+159,ema,ISP.MI,long,2022-01-13,2022-02-24,kill switch (max drawdown),-275.83,0.00,4535.36
+161,ema,BHP.AX,long,2022-01-15,2022-02-24,kill switch (max drawdown),-206.34,0.00,4535.17
+163,ema,BAS.DE,long,2022-01-19,2022-02-24,kill switch (max drawdown),-460.35,0.00,4508.44
+167,breakout,ASML.AS,short,2022-01-24,2022-02-24,kill switch (max drawdown),124.63,0.00,2907.95
+168,ema,SAN.MC,long,2022-02-01,2022-02-24,kill switch (max drawdown),-257.66,0.00,4397.28
+169,momentum,BHP.AX,long,2022-02-01,2022-02-24,kill switch (max drawdown),-130.53,0.00,5496.60
+170,momentum,XOM,long,2022-02-01,2022-02-24,kill switch (max drawdown),-357.49,0.00,5496.60
+171,momentum,HSBA.L,long,2022-02-01,2022-02-24,kill switch (max drawdown),-316.94,0.00,5496.60
+172,ema,7974.T,long,2022-02-05,2022-02-24,kill switch (max drawdown),-98.06,0.00,4385.70
+174,ema,V,long,2022-02-10,2022-02-24,kill switch (max drawdown),-177.28,0.00,4472.98
+175,ema,DTE.DE,long,2022-02-12,2022-02-24,kill switch (max drawdown),-560.79,0.00,4474.36
+176,breakout,QQQ,short,2022-02-23,2022-02-24,kill switch (max drawdown),-104.35,0.00,2848.18
+177,breakout,TSLA,short,2022-02-23,2022-02-24,kill switch (max drawdown),-145.60,0.00,2848.18
+190,breakout,NVDA,long,2022-03-29,2022-04-06,stop-loss,-624.04,0.00,4137.45
+194,breakout,SOL/USDT,long,2022-04-01,2022-04-06,stop-loss,-670.84,0.00,4119.02
+191,breakout,ASML.AS,long,2022-03-29,2022-04-06,exit (20d low),-411.21,0.00,4137.45
+183,breakout,BTC/USDT,long,2022-03-27,2022-04-11,stop-loss,-653.49,0.00,4126.58
+185,breakout,TSLA,long,2022-03-28,2022-04-11,stop-loss,-449.65,0.00,4131.42
+188,breakout,SPY,long,2022-03-29,2022-04-11,exit (20d low),-205.71,0.00,4137.45
+189,breakout,QQQ,long,2022-03-29,2022-04-11,exit (20d low),-349.12,0.00,4137.45
+192,ema,GOOGL,long,2022-03-30,2022-04-12,stop-loss,-425.49,0.00,4134.72
+186,carry,BTC/USDT,hedge,2022-03-28,2022-04-13,funding negativní (-0.0007 %),-2.33,13.33,6883.98
+184,breakout,ETH/USDT,long,2022-03-27,2022-04-22,stop-loss,-428.40,0.00,4126.58
+182,ema,TSLA,long,2022-03-27,2022-04-26,stop-loss,-558.76,0.00,4126.58
+199,squeeze,SOL/USDT,long,2022-04-25,2022-04-30,stop-loss,-527.70,0.00,3207.79
+178,momentum,XOM,long,2022-03-26,2022-05-01,mimo výběr (měsíční rotace),-12.44,0.00,5160.62
+179,momentum,EWZ,long,2022-03-26,2022-05-01,mimo výběr (měsíční rotace),-687.10,0.00,5160.62
+180,momentum,SHEL.L,long,2022-03-26,2022-05-01,mimo výběr (měsíční rotace),136.91,0.00,5160.62
+198,squeeze,BTC/USDT,long,2022-04-25,2022-05-05,stop-loss,-316.02,0.00,3207.79
+181,basis,BTC/USDT@basis,hedge,2022-03-26,2022-05-06,kill switch (max drawdown),10.13,0.00,6879.10
+187,ema,WMT,long,2022-03-29,2022-05-06,kill switch (max drawdown),52.89,0.00,4137.45
+193,ema,DTE.DE,long,2022-04-01,2022-05-06,kill switch (max drawdown),1.47,0.00,4119.02
+195,breakout,NVDA,short,2022-04-21,2022-05-06,kill switch (max drawdown),187.22,0.00,2607.73
+196,breakout,GOOGL,short,2022-04-21,2022-05-06,kill switch (max drawdown),181.83,0.00,2607.73
+197,squeeze,ETH/USDT,long,2022-04-24,2022-05-06,kill switch (max drawdown),-261.81,0.00,3237.48
+200,breakout,QQQ,short,2022-04-26,2022-05-06,kill switch (max drawdown),55.37,0.00,2527.77
+201,breakout,SPY,short,2022-04-29,2022-05-06,kill switch (max drawdown),-3.55,0.00,2547.45
+202,squeeze,SOL/USDT,long,2022-04-30,2022-05-06,kill switch (max drawdown),-119.31,0.00,3160.55
+203,momentum,AZN.L,long,2022-05-01,2022-05-06,kill switch (max drawdown),-177.04,0.00,4767.29
+204,momentum,NOVO-B.CO,long,2022-05-01,2022-05-06,kill switch (max drawdown),-195.67,0.00,4767.29
+205,momentum,LLY,long,2022-05-01,2022-05-06,kill switch (max drawdown),63.33,0.00,4767.29
+206,carry,BTC/USDT,hedge,2022-05-01,2022-05-06,kill switch (max drawdown),-11.23,3.94,6354.80
+207,breakout,BTC/USDT,short,2022-05-05,2022-05-06,kill switch (max drawdown),32.06,0.00,2511.45
+208,squeeze,BTC/USDT,short,2022-05-05,2022-05-06,kill switch (max drawdown),24.05,0.00,1883.59
+213,ema,207940.KS,long,2022-06-06,2022-06-12,death cross,-190.78,0.00,3742.68
+212,squeeze,BTC/USDT,short,2022-06-05,2022-06-13,squeeze vybití (pctl 0.81),461.90,0.00,1872.75
+214,carry,BTC/USDT,hedge,2022-06-06,2022-06-15,funding negativní (-0.0021 %),-8.97,3.56,6236.23
+217,breakout,SOL/USDT,short,2022-06-11,2022-06-23,stop-loss,-313.61,0.00,2479.14
+215,breakout,0700.HK,long,2022-06-08,2022-06-30,exit (20d low),-362.88,0.00,3731.60
+222,carry,BTC/USDT,hedge,2022-06-25,2022-06-30,funding negativní (-0.0010 %),-12.47,2.26,6211.93
+209,momentum,6501.T,long,2022-06-05,2022-07-01,mimo výběr (měsíční rotace),-367.56,0.00,4684.22
+210,momentum,UBSG.SW,long,2022-06-05,2022-07-01,mimo výběr (měsíční rotace),-732.52,0.00,4684.22
+216,breakout,ETH/USDT,short,2022-06-10,2022-07-16,exit (20d high),451.57,0.00,2469.81
+232,squeeze,SOL/USDT,short,2022-07-15,2022-07-18,stop-loss,-305.98,0.00,1831.71
+224,breakout,NVDA,short,2022-06-30,2022-07-19,stop-loss,-310.61,0.00,2504.15
+218,breakout,BTC/USDT,short,2022-06-12,2022-07-19,exit (20d high),294.17,0.00,2499.23
+219,breakout,SPY,short,2022-06-13,2022-07-19,exit (20d high),-124.02,0.00,2526.03
+220,breakout,QQQ,short,2022-06-13,2022-07-19,exit (20d high),-217.73,0.00,2526.03
+221,breakout,ASML.AS,short,2022-06-13,2022-07-19,exit (20d high),-70.11,0.00,2526.03
+223,squeeze,NVDA,short,2022-06-28,2022-07-20,stop-loss,-220.52,0.00,1879.92
+228,breakout,GOOGL,long,2022-07-08,2022-07-26,stop-loss,-456.38,0.00,3718.58
+233,squeeze,QQQ,short,2022-07-16,2022-07-29,stop-loss,-152.92,0.00,1822.62
+236,breakout,GOOGL,short,2022-07-26,2022-07-29,stop-loss,-264.86,0.00,2392.47
+211,momentum,DTE.DE,long,2022-06-05,2022-08-01,mimo výběr (měsíční rotace),-136.43,0.00,4684.22
+226,momentum,3690.HK,long,2022-07-01,2022-08-01,mimo výběr (měsíční rotace),-358.08,0.00,4717.92
+246,breakout,NVDA,long,2022-08-04,2022-08-09,stop-loss,-409.55,0.00,3609.52
+243,squeeze,SOL/USDT,long,2022-08-02,2022-08-19,stop-loss,-305.25,0.00,2971.63
+247,squeeze,BTC/USDT,long,2022-08-06,2022-08-19,stop-loss,-282.57,0.00,2972.23
+249,breakout,ETH/USDT,long,2022-08-10,2022-08-19,stop-loss,-482.89,0.00,3589.16
+227,carry,BTC/USDT,hedge,2022-07-05,2022-08-21,funding negativní (-0.0015 %),9.72,26.13,6276.72
+231,breakout,0700.HK,short,2022-07-15,2022-08-25,exit (20d high),-7.33,0.00,2443.51
+225,momentum,PRX.AS,long,2022-07-01,2022-08-26,kill switch (max drawdown),10.63,0.00,4717.92
+229,ema,ULVR.L,long,2022-07-10,2022-08-26,kill switch (max drawdown),84.72,0.00,3726.55
+230,ema,PRX.AS,long,2022-07-13,2022-08-26,kill switch (max drawdown),-9.99,0.00,3714.73
+234,breakout,TSLA,long,2022-07-21,2022-08-26,kill switch (max drawdown),207.33,0.00,3629.67
+235,ema,2317.TW,long,2022-07-25,2022-08-26,kill switch (max drawdown),89.34,0.00,3598.45
+237,breakout,ASML.AS,long,2022-07-28,2022-08-26,kill switch (max drawdown),-168.10,0.00,3586.68
+238,breakout,QQQ,long,2022-07-29,2022-08-26,kill switch (max drawdown),-101.23,0.00,3571.66
+239,basis,BTC/USDT@basis,hedge,2022-07-29,2022-08-26,kill switch (max drawdown),10.35,0.00,5951.28
+240,ema,COST,long,2022-07-30,2022-08-26,kill switch (max drawdown),-73.04,0.00,3570.48
+241,momentum,ITX.MC,long,2022-08-01,2022-08-26,kill switch (max drawdown),-312.56,0.00,4476.38
+242,momentum,MC.PA,long,2022-08-01,2022-08-26,kill switch (max drawdown),-138.55,0.00,4476.38
+244,ema,MC.PA,long,2022-08-03,2022-08-26,kill switch (max drawdown),-97.71,0.00,3600.96
+245,breakout,SPY,long,2022-08-03,2022-08-26,kill switch (max drawdown),-89.96,0.00,3600.96
+248,ema,ITX.MC,long,2022-08-08,2022-08-26,kill switch (max drawdown),-421.34,0.00,3596.08
+250,squeeze,QQQ,long,2022-08-20,2022-08-26,kill switch (max drawdown),-147.93,0.00,2922.72
+251,squeeze,NVDA,long,2022-08-20,2022-08-26,kill switch (max drawdown),-268.17,0.00,2922.72
+264,squeeze,NVDA,short,2022-10-02,2022-10-04,stop-loss,-147.86,0.00,1684.62
+258,breakout,ASML.AS,short,2022-09-29,2022-10-06,stop-loss,-239.98,0.00,2256.20
+269,breakout,ASML.AS,short,2022-10-11,2022-10-21,stop-loss,-249.38,0.00,2252.27
+261,breakout,SPY,short,2022-09-30,2022-10-25,exit (20d high),-182.05,0.00,2254.71
+257,breakout,QQQ,short,2022-09-29,2022-10-25,exit (20d high),-109.28,0.00,2256.20
+262,breakout,GOOGL,short,2022-09-30,2022-10-25,exit (20d high),-215.11,0.00,2254.71
+263,squeeze,BTC/USDT,short,2022-10-02,2022-10-26,stop-loss,-155.03,0.00,1683.78
+265,squeeze,ETH/USDT,short,2022-10-04,2022-10-26,stop-loss,-254.06,0.00,1666.65
+256,breakout,NVDA,short,2022-09-26,2022-10-28,stop-loss,-300.29,0.00,2233.20
+266,squeeze,NVDA,short,2022-10-04,2022-10-29,squeeze vybití (pctl 0.86),-89.55,0.00,1667.49
+254,momentum,BNB/USDT,long,2022-09-25,2022-11-01,mimo výběr (měsíční rotace),746.56,0.00,4211.03
+255,squeeze,SOL/USDT,short,2022-09-25,2022-11-05,stop-loss,-240.99,0.00,1683.57
+272,squeeze,BTC/USDT,long,2022-10-26,2022-11-08,stop-loss,-310.91,0.00,2832.60
+283,breakout,BTC/USDT,short,2022-11-09,2022-11-10,stop-loss,-240.56,0.00,2237.57
+284,breakout,ETH/USDT,short,2022-11-09,2022-11-10,stop-loss,-403.70,0.00,2237.57
+260,carry,BTC/USDT,hedge,2022-09-29,2022-11-10,funding negativní (-0.0310 %),5.56,18.65,5639.10
+268,squeeze,QQQ,short,2022-10-10,2022-11-11,stop-loss,-141.93,0.00,1690.30
+259,breakout,0700.HK,short,2022-09-29,2022-11-11,exit (20d high),95.06,0.00,2256.20
+273,breakout,GOOGL,short,2022-10-27,2022-11-15,exit (20d high),-158.90,0.00,2253.48
+252,momentum,XRP/USDT,long,2022-09-25,2022-12-01,mimo výběr (měsíční rotace),-822.07,0.00,4211.03
+275,momentum,XOM,long,2022-11-01,2022-12-01,mimo výběr (měsíční rotace),-54.74,0.00,4248.60
+286,breakout,SPY,long,2022-11-10,2022-12-15,exit (20d low),-53.49,0.00,3390.12
+281,breakout,ASML.AS,long,2022-11-08,2022-12-15,exit (20d low),323.62,0.00,3364.49
+292,squeeze,QQQ,long,2022-12-01,2022-12-19,stop-loss,-242.44,0.00,2873.91
+289,ema,6861.T,long,2022-11-11,2022-12-20,stop-loss,-420.20,0.00,3401.43
+295,squeeze,NVDA,long,2022-12-11,2022-12-22,stop-loss,-284.53,0.00,2832.20
+279,breakout,NVDA,long,2022-11-07,2022-12-22,exit (20d low),234.91,0.00,3386.35
+271,ema,207940.KS,long,2022-10-26,2022-12-23,stop-loss,-350.59,0.00,3399.12
+293,squeeze,SOL/USDT,short,2022-12-10,2022-12-29,squeeze vybití (pctl 0.84),489.55,0.00,1697.35
+253,momentum,NFLX,long,2022-09-25,2023-01-01,mimo výběr (měsíční rotace),1257.05,0.00,4211.03
+280,breakout,SOL/USDT,short,2022-11-08,2023-01-08,exit (20d high),909.55,0.00,2241.87
+294,squeeze,ETH/USDT,short,2022-12-11,2023-01-11,stop-loss,-173.52,0.00,1698.47
+291,squeeze,BTC/USDT,short,2022-12-01,2023-01-11,time stop (bez pohybu),-101.60,0.00,1723.49
+299,ema,3690.HK,long,2022-12-29,2023-01-17,stop-loss,-356.39,0.00,3360.28
+267,breakout,TSLA,short,2022-10-05,2023-01-17,exit (20d high),1001.52,0.00,2218.58
+304,squeeze,QQQ,short,2023-01-03,2023-01-23,stop-loss,-162.62,0.00,1700.13
+303,momentum,8306.T,long,2023-01-01,2023-02-01,mimo výběr (měsíční rotace),264.75,0.00,4154.06
+301,breakout,0700.HK,long,2022-12-29,2023-02-21,exit (20d low),447.00,0.00,3360.28
+270,ema,9984.T,long,2022-10-22,2023-03-03,death cross,-129.65,0.00,3414.36
+296,carry,BTC/USDT,hedge,2022-12-16,2023-03-12,funding negativní (-0.0008 %),35.53,52.56,5559.61
+276,ema,ENI.MI,long,2022-11-02,2023-03-16,stop-loss,-351.63,0.00,3387.51
+307,squeeze,QQQ,long,2023-02-21,2023-03-28,squeeze vybití (pctl 0.81),123.92,0.00,2993.87
+306,basis,BTC/USDT@basis,hedge,2023-02-21,2023-03-31,expirace 2023-03-31,93.21,0.00,5986.24
+297,ema,KWEB,long,2022-12-23,2023-04-21,death cross,-188.37,0.00,3325.39
+310,breakout,QQQ,long,2023-03-30,2023-04-25,exit (20d low),-74.88,0.00,3571.51
+309,squeeze,NVDA,long,2023-03-16,2023-04-26,time stop (bez pohybu),148.15,0.00,2835.92
+300,ema,0388.HK,long,2022-12-29,2023-05-08,death cross,-213.05,0.00,3360.28
+278,ema,INGA.AS,long,2022-11-06,2023-05-09,death cross,64.42,0.00,3380.28
+313,squeeze,NVDA,long,2023-04-27,2023-05-25,squeeze vybití (pctl 0.88),1162.55,0.00,2974.71
+311,squeeze,QQQ,long,2023-04-21,2023-05-29,squeeze vybití (pctl 0.82),292.61,0.00,3013.16
+305,ema,0700.HK,long,2023-01-04,2023-05-30,death cross,-279.81,0.00,3473.82
+316,squeeze,ETH/USDT,long,2023-05-09,2023-06-14,stop-loss,-324.52,0.00,2988.49
+282,ema,AZN.L,long,2022-11-09,2023-07-08,death cross,-237.25,0.00,3358.04
+319,breakout,TSLA,long,2023-05-30,2023-08-02,exit (20d low),969.74,0.00,3737.82
+314,breakout,SPY,long,2023-04-28,2023-08-04,exit (20d low),252.61,0.00,3556.66
+317,breakout,QQQ,long,2023-05-25,2023-08-09,exit (20d low),295.28,0.00,3703.21
+308,breakout,NVDA,long,2023-03-03,2023-08-09,exit (20d low),2793.39,0.00,3600.14
+321,squeeze,QQQ,long,2023-06-30,2023-08-10,time stop (bez pohybu),-17.28,0.00,3300.31
+323,squeeze,BTC/USDT,long,2023-08-03,2023-08-17,stop-loss,-298.43,0.00,3287.63
+324,squeeze,ETH/USDT,long,2023-08-04,2023-08-17,stop-loss,-278.47,0.00,3314.30
+325,squeeze,SOL/USDT,long,2023-08-10,2023-08-17,stop-loss,-405.36,0.00,3299.29
+312,carry,BTC/USDT,hedge,2023-04-25,2023-08-21,funding negativní (-0.0019 %),52.84,66.88,5939.69
+288,ema,BMW.DE,long,2022-11-11,2023-09-03,death cross,390.77,0.00,3401.43
+332,carry,BTC/USDT,hedge,2023-09-01,2023-09-10,funding negativní (-0.0001 %),-14.67,1.46,6449.69
+327,breakout,GOOGL,long,2023-08-29,2023-09-21,exit (20d low),-130.42,0.00,3882.19
+320,basis,BTC/USDT@basis,hedge,2023-06-30,2023-09-29,expirace 2023-09-29,12.56,0.00,6598.98
+328,breakout,SOL/USDT,short,2023-09-01,2023-09-30,stop-loss,-277.63,0.00,2579.23
+338,squeeze,SOL/USDT,short,2023-09-25,2023-09-30,stop-loss,-201.69,0.00,1935.29
+336,breakout,BTC/USDT,short,2023-09-11,2023-10-01,stop-loss,-299.77,0.00,2616.21
+330,momentum,LLY,long,2023-09-01,2023-10-01,mimo výběr (měsíční rotace),-187.50,0.00,4838.48
+331,momentum,7203.T,long,2023-09-01,2023-10-01,mimo výběr (měsíční rotace),288.02,0.00,4838.48
+335,breakout,ASML.AS,short,2023-09-08,2023-10-10,exit (20d high),56.73,0.00,2589.11
+326,breakout,0700.HK,short,2023-08-21,2023-10-12,exit (20d high),3.60,0.00,2554.10
+333,squeeze,ETH/USDT,short,2023-09-05,2023-10-16,time stop (bez pohybu),37.45,0.00,1925.08
+277,ema,AIR.PA,long,2022-11-05,2023-10-20,death cross,205.40,0.00,3395.24
+342,breakout,GOOGL,long,2023-10-11,2023-10-25,stop-loss,-418.55,0.00,3840.83
+298,ema,SAN.PA,long,2022-12-27,2023-11-01,death cross,-141.41,0.00,3346.79
+329,momentum,UBSG.SW,long,2023-09-01,2023-11-01,mimo výběr (měsíční rotace),-360.54,0.00,4838.48
+347,breakout,TSLA,short,2023-10-30,2023-11-02,stop-loss,-287.69,0.00,2608.91
+343,breakout,0700.HK,short,2023-10-20,2023-11-06,exit (20d high),-216.18,0.00,2551.05
+345,breakout,SPY,short,2023-10-25,2023-11-07,exit (20d high),-127.86,0.00,2585.29
+334,ema,BP.L,long,2023-09-06,2023-11-24,death cross,-304.13,0.00,3843.05
+340,momentum,NOVO-B.CO,long,2023-10-01,2023-12-01,mimo výběr (měsíční rotace),389.03,0.00,4752.68
+349,momentum,LLY,long,2023-11-01,2023-12-01,mimo výběr (měsíční rotace),253.53,0.00,5050.98
+274,ema,WMT,long,2022-10-29,2023-12-14,death cross,218.15,0.00,3377.64
+352,squeeze,QQQ,long,2023-12-01,2023-12-21,squeeze vybití (pctl 0.81),162.17,0.00,3807.53
+341,basis,BTC/USDT@basis,hedge,2023-10-01,2023-12-29,expirace 2023-12-29,2.78,0.00,6335.32
+285,ema,ISP.MI,long,2022-11-10,2024-01-07,kill switch (max drawdown),937.69,0.00,3390.12
+287,ema,SAP.DE,long,2022-11-11,2024-01-07,kill switch (max drawdown),984.98,0.00,3401.43
+290,ema,SAN.MC,long,2022-12-01,2024-01-07,kill switch (max drawdown),1327.66,0.00,3448.70
+302,ema,HSBA.L,long,2022-12-31,2024-01-07,kill switch (max drawdown),752.29,0.00,3324.40
+315,ema,AMZN,long,2023-05-08,2024-01-07,kill switch (max drawdown),1328.29,0.00,3606.75
+318,ema,INDA,long,2023-05-29,2024-01-07,kill switch (max drawdown),617.47,0.00,3747.82
+322,ema,1810.HK,long,2023-08-03,2024-01-07,kill switch (max drawdown),927.49,0.00,3945.15
+337,ema,2454.TW,long,2023-09-16,2024-01-07,kill switch (max drawdown),803.67,0.00,3949.97
+339,momentum,SOL/USDT,long,2023-10-01,2024-01-07,kill switch (max drawdown),13002.09,0.00,4752.68
+344,carry,BTC/USDT,hedge,2023-10-24,2024-01-07,kill switch (max drawdown),88.07,107.50,6448.33
+346,breakout,SOL/USDT,long,2023-10-30,2024-01-07,kill switch (max drawdown),6074.13,0.00,3913.37
+348,breakout,BTC/USDT,long,2023-11-01,2024-01-07,kill switch (max drawdown),955.51,0.00,4040.78
+350,ema,AAPL,long,2023-11-03,2024-01-07,kill switch (max drawdown),91.14,0.00,4037.83
+351,ema,TSLA,long,2023-12-01,2024-01-07,kill switch (max drawdown),-39.25,0.00,4569.03
+353,ema,BMW.DE,long,2023-12-23,2024-01-07,kill switch (max drawdown),-15.57,0.00,5564.38
+356,momentum,AMD,long,2024-02-06,2024-03-01,mimo výběr (měsíční rotace),1310.09,0.00,6439.76
+354,breakout,ASML.AS,long,2024-02-06,2024-03-15,exit (20d low),131.80,0.00,5151.81
+359,squeeze,QQQ,long,2024-02-06,2024-03-18,time stop (bez pohybu),86.14,0.00,4293.18
+369,breakout,ETH/USDT,long,2024-02-14,2024-03-19,exit (20d low),719.07,0.00,5329.74
+358,basis,BTC/USDT@basis,hedge,2024-02-06,2024-03-29,expirace 2024-03-29,49.94,0.00,8584.21
+364,breakout,NVDA,long,2024-02-07,2024-04-09,exit (20d low),1110.75,0.00,5191.05
+372,breakout,SOL/USDT,long,2024-03-15,2024-04-12,stop-loss,-1082.26,0.00,6370.86
+362,breakout,SPY,long,2024-02-07,2024-04-12,exit (20d low),116.93,0.00,5191.05
+363,breakout,QQQ,long,2024-02-07,2024-04-15,exit (20d low),-26.69,0.00,5191.05
+355,momentum,SOL/USDT,long,2024-02-06,2024-04-17,kill switch (max drawdown),2297.59,0.00,6439.76
+357,momentum,NVDA,long,2024-02-06,2024-04-17,kill switch (max drawdown),1468.78,0.00,6439.76
+360,carry,BTC/USDT,hedge,2024-02-06,2024-04-17,kill switch (max drawdown),185.76,213.53,8584.21
+361,ema,CFR.SW,long,2024-02-07,2024-04-17,kill switch (max drawdown),88.64,0.00,5191.05
+365,ema,MC.PA,long,2024-02-11,2024-04-17,kill switch (max drawdown),-38.55,0.00,5268.60
+366,ema,EWY,long,2024-02-11,2024-04-17,kill switch (max drawdown),-245.96,0.00,5268.60
+367,ema,BMW.DE,long,2024-02-12,2024-04-17,kill switch (max drawdown),181.02,0.00,5293.76
+368,breakout,BTC/USDT,long,2024-02-12,2024-04-17,kill switch (max drawdown),1185.28,0.00,5293.76
+370,ema,BAS.DE,long,2024-02-19,2024-04-17,kill switch (max drawdown),586.11,0.00,5320.80
+371,momentum,BNB/USDT,long,2024-03-01,2024-04-17,kill switch (max drawdown),2222.32,0.00,7237.18
+373,ema,SHEL.L,long,2024-03-20,2024-04-17,kill switch (max drawdown),598.00,0.00,6300.35
+374,ema,BNP.PA,long,2024-03-21,2024-04-17,kill switch (max drawdown),131.12,0.00,6232.35
+375,breakout,0700.HK,long,2024-04-10,2024-04-17,kill switch (max drawdown),-285.20,0.00,6265.94
+376,basis,BTC/USDT@basis,hedge,2024-04-14,2024-04-17,kill switch (max drawdown),-2.50,0.00,10020.94
+377,squeeze,NVDA,long,2024-04-14,2024-04-17,kill switch (max drawdown),-250.21,0.00,5011.72
+383,ema,0388.HK,long,2024-05-18,2024-05-30,stop-loss,-634.71,0.00,5780.95
+380,momentum,3690.HK,long,2024-05-17,2024-06-01,mimo výběr (měsíční rotace),-1169.37,0.00,7230.90
+391,squeeze,SOL/USDT,long,2024-06-03,2024-06-11,stop-loss,-467.76,0.00,4812.39
+386,breakout,ETH/USDT,long,2024-05-21,2024-06-11,exit (20d low),-461.58,0.00,5777.76
+392,squeeze,QQQ,long,2024-06-03,2024-06-14,squeeze vybití (pctl 0.82),261.52,0.00,4812.39
+390,squeeze,BTC/USDT,long,2024-06-03,2024-06-23,stop-loss,-404.88,0.00,4812.39
+395,squeeze,ETH/USDT,long,2024-06-08,2024-06-24,stop-loss,-450.22,0.00,4891.13
+382,basis,BTC/USDT@basis,hedge,2024-05-17,2024-06-28,expirace 2024-06-28,-45.26,0.00,9638.79
+381,momentum,BNB/USDT,long,2024-05-17,2024-07-01,mimo výběr (měsíční rotace),-71.30,0.00,7230.90
+397,squeeze,ETH/USDT,long,2024-06-26,2024-07-04,stop-loss,-468.12,0.00,4918.07
+388,breakout,NVDA,long,2024-05-23,2024-07-17,exit (20d low),765.78,0.00,5744.29
+378,breakout,GOOGL,long,2024-05-17,2024-07-17,exit (20d low),145.15,0.00,5784.72
+394,breakout,ASML.AS,long,2024-06-05,2024-07-17,exit (20d low),-473.72,0.00,5935.62
+403,squeeze,NVDA,long,2024-07-08,2024-07-19,stop-loss,-422.34,0.00,5096.73
+384,breakout,QQQ,long,2024-05-20,2024-07-19,exit (20d low),240.53,0.00,5787.41
+399,squeeze,QQQ,long,2024-06-30,2024-07-23,squeeze vybití (pctl 0.82),0.72,0.00,4913.93
+402,ema,TSLA,long,2024-07-06,2024-07-24,stop-loss,-872.34,0.00,6064.92
+393,breakout,SPY,long,2024-06-05,2024-07-24,exit (20d low),54.83,0.00,5935.62
+396,breakout,TSLA,long,2024-06-26,2024-07-24,exit (20d low),570.21,0.00,5901.69
+389,momentum,NVDA,long,2024-06-01,2024-08-01,mimo výběr (měsíční rotace),-48.80,0.00,7131.99
+400,momentum,6501.T,long,2024-07-01,2024-08-01,mimo výběr (měsíční rotace),-529.85,0.00,7423.43
+379,momentum,2317.TW,long,2024-05-17,2024-08-02,kill switch (max drawdown),678.06,0.00,7230.90
+385,ema,AAPL,long,2024-05-21,2024-08-02,kill switch (max drawdown),806.56,0.00,5777.76
+387,carry,BTC/USDT,hedge,2024-05-21,2024-08-02,kill switch (max drawdown),65.30,87.27,9627.20
+398,basis,BTC/USDT@basis,hedge,2024-06-29,2024-08-02,kill switch (max drawdown),54.29,0.00,9803.31
+401,ema,INFY.NS,long,2024-07-02,2024-08-02,kill switch (max drawdown),716.08,0.00,5962.13
+404,ema,207940.KS,long,2024-07-15,2024-08-02,kill switch (max drawdown),666.48,0.00,6114.49
+405,breakout,SOL/USDT,long,2024-07-21,2024-08-02,kill switch (max drawdown),-1018.91,0.00,5841.91
+406,momentum,INFY.NS,long,2024-08-01,2024-08-02,kill switch (max drawdown),-142.19,0.00,7147.33
+407,momentum,DSV.CO,long,2024-08-01,2024-08-02,kill switch (max drawdown),-276.92,0.00,7147.33
+414,squeeze,SOL/USDT,short,2024-09-15,2024-09-19,stop-loss,-252.31,0.00,2810.37
+411,basis,BTC/USDT@basis,hedge,2024-09-01,2024-09-27,expirace 2024-09-27,22.91,0.00,9345.30
+413,breakout,GOOGL,short,2024-09-06,2024-09-30,exit (20d high),-375.75,0.00,3682.97
+408,momentum,INFY.NS,long,2024-09-01,2024-10-01,mimo výběr (měsíční rotace),-162.51,0.00,7010.72
+409,momentum,207940.KS,long,2024-09-01,2024-10-01,mimo výběr (měsíční rotace),-42.40,0.00,7010.72
+410,momentum,AVGO,long,2024-09-01,2024-10-01,mimo výběr (měsíční rotace),178.62,0.00,7010.72
+419,ema,BNP.PA,long,2024-09-20,2024-10-04,death cross,-355.60,0.00,5615.27
+417,breakout,TSLA,long,2024-09-19,2024-10-11,stop-loss,-616.02,0.00,5612.48
+425,ema,1299.HK,long,2024-09-30,2024-10-17,stop-loss,-591.20,0.00,5612.08
+424,ema,6861.T,long,2024-09-29,2024-10-20,death cross,-435.39,0.00,5640.89
+431,ema,AMD,long,2024-10-04,2024-10-23,stop-loss,-636.83,0.00,5899.48
+416,breakout,SPY,long,2024-09-19,2024-10-31,exit (20d low),-39.74,0.00,5612.48
+420,breakout,QQQ,long,2024-09-26,2024-10-31,exit (20d low),-81.84,0.00,5666.70
+418,breakout,0700.HK,long,2024-09-19,2024-10-31,exit (20d low),210.58,0.00,5612.48
+428,momentum,9988.HK,long,2024-10-01,2024-11-01,mimo výběr (měsíční rotace),-973.40,0.00,7005.37
+436,squeeze,ETH/USDT,long,2024-10-31,2024-11-09,squeeze vybití (pctl 0.83),1076.44,0.00,4531.89
+438,squeeze,BTC/USDT,long,2024-11-02,2024-11-10,squeeze vybití (pctl 0.87),707.69,0.00,4565.12
+427,squeeze,NVDA,long,2024-09-30,2024-11-10,time stop (bez pohybu),991.56,0.00,4676.73
+421,ema,KWEB,long,2024-09-28,2024-11-13,stop-loss,-587.21,0.00,5642.09
+433,ema,BNP.PA,long,2024-10-17,2024-11-13,death cross,-549.79,0.00,5410.37
+441,breakout,TSLA,long,2024-11-11,2024-11-14,stop-loss,-672.50,0.00,5921.10
+426,ema,0388.HK,long,2024-09-30,2024-11-22,stop-loss,-709.79,0.00,5612.08
+429,momentum,3690.HK,long,2024-10-01,2024-12-01,mimo výběr (měsíční rotace),-154.99,0.00,7005.37
+430,momentum,1810.HK,long,2024-10-01,2024-12-01,mimo výběr (měsíční rotace),1608.70,0.00,7005.37
+437,momentum,0388.HK,long,2024-11-01,2024-12-01,mimo výběr (měsíční rotace),-498.44,0.00,6851.62
+435,squeeze,QQQ,long,2024-10-23,2024-12-03,time stop (bez pohybu),253.85,0.00,4597.97
+444,squeeze,NVDA,long,2024-11-22,2024-12-17,stop-loss,-405.68,0.00,4818.73
+445,breakout,SPY,long,2024-11-29,2024-12-18,exit (20d low),-174.88,0.00,5845.61
+451,squeeze,SOL/USDT,long,2024-12-17,2024-12-19,stop-loss,-670.96,0.00,5004.07
+440,breakout,ETH/USDT,long,2024-11-09,2024-12-19,exit (20d low),519.69,0.00,5790.69
+439,breakout,SOL/USDT,long,2024-11-06,2024-12-19,exit (20d low),201.59,0.00,5665.39
+450,ema,EWJ,long,2024-12-03,2024-12-22,death cross,-455.97,0.00,5890.66
+422,basis,BTC/USDT@basis,hedge,2024-09-28,2024-12-27,expirace 2024-12-27,43.18,0.00,9401.13
+412,ema,V,long,2024-09-03,2024-12-30,kill switch (max drawdown),716.60,0.00,5571.53
+415,carry,BTC/USDT,hedge,2024-09-18,2024-12-30,kill switch (max drawdown),123.12,154.58,9315.82
+423,ema,SIE.DE,long,2024-09-29,2024-12-30,kill switch (max drawdown),158.41,0.00,5640.89
+432,ema,UBSG.SW,long,2024-10-11,2024-12-30,kill switch (max drawdown),80.05,0.00,5639.95
+434,breakout,BTC/USDT,long,2024-10-20,2024-12-30,kill switch (max drawdown),1887.39,0.00,5548.48
+442,ema,035420.KS,long,2024-11-17,2024-12-30,kill switch (max drawdown),249.83,0.00,5716.04
+443,ema,ETH/USDT,long,2024-11-21,2024-12-30,kill switch (max drawdown),-7.00,0.00,5814.79
+446,ema,AIR.PA,long,2024-12-01,2024-12-30,kill switch (max drawdown),252.34,0.00,5856.74
+447,momentum,XRP/USDT,long,2024-12-01,2024-12-30,kill switch (max drawdown),-769.74,0.00,7320.92
+448,momentum,SOL/USDT,long,2024-12-01,2024-12-30,kill switch (max drawdown),-1421.93,0.00,7320.92
+449,momentum,BTC/USDT,long,2024-12-01,2024-12-30,kill switch (max drawdown),-351.87,0.00,7320.92
+452,squeeze,BTC/USDT,long,2024-12-20,2024-12-30,kill switch (max drawdown),-251.33,0.00,4645.68
+453,ema,CFR.SW,long,2024-12-22,2024-12-30,kill switch (max drawdown),109.27,0.00,5482.09
+454,basis,BTC/USDT@basis,hedge,2024-12-28,2024-12-30,kill switch (max drawdown),-24.18,0.00,9189.22
+461,breakout,GOOGL,long,2025-01-31,2025-02-07,exit (20d low),-512.86,0.00,5439.69
+469,breakout,QQQ,long,2025-02-13,2025-02-25,exit (20d low),-242.39,0.00,5385.97
+473,squeeze,BTC/USDT,long,2025-02-18,2025-02-26,stop-loss,-555.66,0.00,4553.78
+455,momentum,XRP/USDT,long,2025-01-29,2025-03-01,mimo výběr (měsíční rotace),-1955.98,0.00,6794.70
+456,momentum,TSLA,long,2025-01-29,2025-03-01,mimo výběr (měsíční rotace),-1693.83,0.00,6794.70
+457,momentum,BTC/USDT,long,2025-01-29,2025-03-01,mimo výběr (měsíční rotace),-1174.22,0.00,6794.70
+459,carry,BTC/USDT,hedge,2025-01-29,2025-03-03,funding negativní (-0.0015 %),0.52,20.47,9057.34
+466,ema,BP.L,long,2025-02-10,2025-03-04,stop-loss,-663.58,0.00,5287.86
+481,breakout,SOL/USDT,short,2025-03-10,2025-03-14,stop-loss,-463.33,0.00,3543.26
+482,breakout,NVDA,short,2025-03-10,2025-03-14,stop-loss,-497.90,0.00,3545.03
+480,breakout,ETH/USDT,short,2025-03-10,2025-03-19,stop-loss,-370.23,0.00,3543.26
+478,breakout,TSLA,short,2025-03-04,2025-03-25,exit (20d high),-214.81,0.00,3451.37
+483,carry,BTC/USDT,hedge,2025-03-12,2025-03-26,funding negativní (-0.0004 %),-18.75,3.55,8693.18
+474,ema,BMW.DE,long,2025-02-25,2025-03-28,stop-loss,-616.64,0.00,5300.57
+458,basis,BTC/USDT@basis,hedge,2025-01-29,2025-03-28,expirace 2025-03-28,11.38,0.00,9057.34
+467,breakout,0700.HK,long,2025-02-10,2025-03-31,exit (20d low),708.01,0.00,5287.86
+477,momentum,CFR.SW,long,2025-03-01,2025-04-01,mimo výběr (měsíční rotace),-1045.18,0.00,6520.60
+460,ema,BNP.PA,long,2025-01-30,2025-04-03,kill switch (max drawdown),649.81,0.00,5456.66
+462,ema,SHEL.L,long,2025-02-01,2025-04-03,kill switch (max drawdown),-38.36,0.00,5411.10
+463,ema,EZU,long,2025-02-02,2025-04-03,kill switch (max drawdown),222.76,0.00,5359.91
+464,ema,9988.HK,long,2025-02-04,2025-04-03,kill switch (max drawdown),1395.22,0.00,5347.07
+465,ema,BAS.DE,long,2025-02-06,2025-04-03,kill switch (max drawdown),-558.14,0.00,5286.26
+468,ema,NOVN.SW,long,2025-02-13,2025-04-03,kill switch (max drawdown),-42.49,0.00,5385.97
+470,ema,EWU,long,2025-02-15,2025-04-03,kill switch (max drawdown),92.44,0.00,5464.17
+471,ema,AZN.L,long,2025-02-17,2025-04-03,kill switch (max drawdown),-165.67,0.00,5449.35
+472,ema,EEM,long,2025-02-18,2025-04-03,kill switch (max drawdown),-226.05,0.00,5464.53
+475,momentum,1810.HK,long,2025-03-01,2025-04-03,kill switch (max drawdown),-765.56,0.00,6520.60
+476,momentum,9988.HK,long,2025-03-01,2025-04-03,kill switch (max drawdown),-223.49,0.00,6520.60
+479,ema,NESN.SW,long,2025-03-05,2025-04-03,kill switch (max drawdown),136.61,0.00,5306.61
+484,breakout,SPY,short,2025-03-13,2025-04-03,kill switch (max drawdown),82.57,0.00,3480.43
+485,breakout,GOOGL,short,2025-03-18,2025-04-03,kill switch (max drawdown),213.60,0.00,3620.91
+486,ema,ENI.MI,long,2025-03-23,2025-04-03,kill switch (max drawdown),-270.18,0.00,5213.85
+487,squeeze,ETH/USDT,short,2025-03-28,2025-04-03,kill switch (max drawdown),102.20,0.00,2552.22
+488,ema,XOM,long,2025-03-30,2025-04-03,kill switch (max drawdown),-244.81,0.00,5113.07
+489,squeeze,BTC/USDT,short,2025-03-30,2025-04-03,kill switch (max drawdown),-30.66,0.00,2555.26
+490,squeeze,SOL/USDT,short,2025-03-30,2025-04-03,kill switch (max drawdown),151.65,0.00,2555.26
+491,momentum,SAN.MC,long,2025-04-01,2025-04-03,kill switch (max drawdown),-317.09,0.00,6284.39
+501,breakout,SOL/USDT,long,2025-05-08,2025-05-30,exit (20d low),-260.66,0.00,4911.66
+492,momentum,1810.HK,long,2025-05-03,2025-06-01,mimo výběr (měsíční rotace),-264.89,0.00,6108.43
+493,momentum,9988.HK,long,2025-05-03,2025-06-01,mimo výběr (měsíční rotace),-422.64,0.00,6108.43
+494,momentum,SAN.MC,long,2025-05-03,2025-06-01,mimo výběr (měsíční rotace),648.67,0.00,6108.43
+509,squeeze,ETH/USDT,long,2025-05-28,2025-06-05,stop-loss,-440.57,0.00,4298.91
+499,breakout,BTC/USDT,long,2025-05-08,2025-06-05,exit (20d low),-97.84,0.00,4911.66
+504,breakout,TSLA,long,2025-05-09,2025-06-05,exit (20d low),-239.69,0.00,4960.23
+505,carry,BTC/USDT,hedge,2025-05-09,2025-06-07,funding negativní (-0.0008 %),-1.65,19.36,8264.99
+496,squeeze,SOL/USDT,long,2025-05-04,2025-06-14,time stop (bez pohybu),7.26,0.00,4070.91
+500,breakout,ETH/USDT,long,2025-05-08,2025-06-21,exit (20d low),181.26,0.00,4911.66
+515,squeeze,ETH/USDT,long,2025-06-06,2025-06-22,stop-loss,-430.77,0.00,4181.65
+506,basis,BTC/USDT@basis,hedge,2025-05-10,2025-06-27,expirace 2025-06-27,10.21,0.00,8353.20
+511,momentum,105560.KS,long,2025-06-01,2025-07-01,mimo výběr (měsíční rotace),374.29,0.00,6329.12
+513,momentum,NFLX,long,2025-06-01,2025-07-01,mimo výběr (měsíční rotace),432.50,0.00,6329.12
+510,squeeze,BTC/USDT,long,2025-05-31,2025-07-11,time stop (bez pohybu),506.66,0.00,4211.20
+516,squeeze,NVDA,long,2025-06-06,2025-07-17,time stop (bez pohybu),907.67,0.00,4181.65
+517,squeeze,QQQ,long,2025-06-20,2025-07-31,time stop (bez pohybu),288.61,0.00,4167.18
+523,breakout,BTC/USDT,long,2025-07-11,2025-08-01,exit (20d low),-203.92,0.00,5245.35
+512,momentum,AVGO,long,2025-06-01,2025-08-01,mimo výběr (měsíční rotace),1195.01,0.00,6329.12
+520,momentum,000660.KS,long,2025-07-01,2025-08-01,mimo výběr (měsíční rotace),-638.05,0.00,6443.04
+529,squeeze,ETH/USDT,long,2025-08-05,2025-08-17,squeeze vybití (pctl 0.82),1037.99,0.00,4426.82
+530,ema,COST,long,2025-08-20,2025-08-23,death cross,-216.33,0.00,5530.84
+525,squeeze,BTC/USDT,long,2025-07-31,2025-09-10,time stop (bez pohybu),-82.42,0.00,4446.98
+526,squeeze,QQQ,long,2025-08-02,2025-09-12,time stop (bez pohybu),244.53,0.00,4365.90
+527,squeeze,NVDA,long,2025-08-02,2025-09-12,time stop (bez pohybu),89.65,0.00,4365.90
+534,squeeze,ETH/USDT,long,2025-09-12,2025-09-22,stop-loss,-547.63,0.00,4909.13
+532,breakout,SOL/USDT,long,2025-09-10,2025-09-25,stop-loss,-822.54,0.00,5776.31
+521,basis,BTC/USDT@basis,hedge,2025-07-09,2025-09-26,expirace 2025-09-26,56.18,0.00,8714.07
+514,breakout,SPY,long,2025-06-06,2025-10-10,exit (20d low),434.88,0.00,5017.98
+495,ema,RELIANCE.NS,long,2025-05-04,2025-10-14,death cross,-165.23,0.00,4885.10
+531,breakout,0700.HK,long,2025-08-25,2025-10-14,exit (20d low),42.12,0.00,5577.78
+522,carry,BTC/USDT,hedge,2025-07-10,2025-10-14,funding negativní (-0.0025 %),61.72,83.19,8753.45
+533,breakout,QQQ,long,2025-09-12,2025-11-18,exit (20d low),78.96,0.00,5890.95
+519,momentum,9984.T,long,2025-07-01,2025-12-01,mimo výběr (měsíční rotace),3400.94,0.00,6443.04
+548,squeeze,SOL/USDT,short,2025-12-01,2025-12-02,stop-loss,-293.84,0.00,3029.43
+543,breakout,ETH/USDT,short,2025-11-20,2025-12-03,stop-loss,-514.92,0.00,4052.04
+544,breakout,GOOGL,long,2025-11-24,2025-12-17,exit (20d low),-425.58,0.00,5959.96
+535,basis,BTC/USDT@basis,hedge,2025-09-27,2025-12-26,expirace 2025-12-26,-18.29,0.00,9620.69
+546,momentum,8035.T,long,2025-12-01,2026-01-01,mimo výběr (měsíční rotace),619.79,0.00,7577.35
+547,momentum,ASML.AS,long,2025-12-01,2026-01-01,mimo výběr (měsíční rotace),-65.90,0.00,7577.35
+542,breakout,BTC/USDT,short,2025-11-14,2026-01-04,exit (20d high),125.04,0.00,4109.49
+551,squeeze,ETH/USDT,short,2025-12-30,2026-01-05,stop-loss,-265.95,0.00,3071.26
+540,breakout,SOL/USDT,short,2025-11-04,2026-01-05,exit (20d high),454.92,0.00,4188.76
+549,squeeze,SOL/USDT,short,2025-12-02,2026-01-12,time stop (bez pohybu),-17.75,0.00,3009.39
+550,squeeze,BTC/USDT,short,2025-12-29,2026-01-13,stop-loss,-293.19,0.00,3059.68
+539,ema,INDA,long,2025-10-21,2026-01-20,death cross,-323.53,0.00,6067.47
+553,momentum,AMD,long,2026-01-01,2026-02-01,mimo výběr (měsíční rotace),782.07,0.00,7661.54
+541,carry,BTC/USDT,hedge,2025-11-04,2026-02-03,funding negativní (-0.0008 %),44.00,65.52,10474.51
+556,breakout,BTC/USDT,short,2026-02-05,2026-02-06,stop-loss,-551.02,0.00,4441.96
+557,breakout,ETH/USDT,short,2026-02-05,2026-02-06,stop-loss,-584.63,0.00,4441.96
+537,ema,MC.PA,long,2025-10-12,2026-02-12,death cross,-247.69,0.00,5861.75
+554,breakout,ASML.AS,long,2026-01-02,2026-03-03,exit (20d low),1084.01,0.00,6215.31
+497,ema,105560.KS,long,2025-05-05,2026-03-04,kill switch (max drawdown),2315.11,0.00,4894.08
+498,ema,EEM,long,2025-05-06,2026-03-04,kill switch (max drawdown),1483.19,0.00,4884.45
+502,ema,VWO,long,2025-05-09,2026-03-04,kill switch (max drawdown),982.77,0.00,4960.23
+503,ema,EWZ,long,2025-05-09,2026-03-04,kill switch (max drawdown),1766.98,0.00,4960.23
+507,ema,1299.HK,long,2025-05-11,2026-03-04,kill switch (max drawdown),1555.68,0.00,4985.18
+508,ema,AVGO,long,2025-05-12,2026-03-04,kill switch (max drawdown),2169.21,0.00,5059.58
+518,ema,ENI.MI,long,2025-06-22,2026-03-04,kill switch (max drawdown),1940.02,0.00,4961.19
+524,ema,UBSG.SW,long,2025-07-17,2026-03-04,kill switch (max drawdown),373.56,0.00,5264.40
+528,ema,BP.L,long,2025-08-05,2026-03-04,kill switch (max drawdown),793.53,0.00,5312.18
+536,ema,8035.T,long,2025-09-29,2026-03-04,kill switch (max drawdown),3076.50,0.00,5798.34
+538,ema,207940.KS,long,2025-10-17,2026-03-04,kill switch (max drawdown),-713.50,0.00,5949.40
+545,momentum,000660.KS,long,2025-12-01,2026-03-04,kill switch (max drawdown),4344.39,0.00,7577.35
+552,momentum,005930.KS,long,2026-01-01,2026-03-04,kill switch (max drawdown),3308.98,0.00,7661.54
+555,breakout,SOL/USDT,short,2026-02-04,2026-03-04,kill switch (max drawdown),53.21,0.00,4509.11
+558,breakout,0700.HK,short,2026-02-12,2026-03-04,kill switch (max drawdown),238.46,0.00,4573.08
+559,ema,DTE.DE,long,2026-02-15,2026-03-04,kill switch (max drawdown),142.12,0.00,6824.74
+560,ema,CBA.AX,long,2026-02-19,2026-03-04,kill switch (max drawdown),-292.92,0.00,6991.85
+561,squeeze,ETH/USDT,short,2026-02-27,2026-03-04,kill switch (max drawdown),-378.69,0.00,3626.86
+562,squeeze,SOL/USDT,short,2026-02-28,2026-03-04,kill switch (max drawdown),-286.56,0.00,3621.12
+563,momentum,ENI.MI,long,2026-04-03,2026-05-01,mimo výběr (měsíční rotace),-250.70,0.00,8176.29
+564,momentum,005930.KS,long,2026-04-03,2026-05-01,mimo výběr (měsíční rotace),1477.15,0.00,8176.29
+565,momentum,TTE.PA,long,2026-04-03,2026-05-01,mimo výběr (měsíční rotace),-37.84,0.00,8176.29
+566,squeeze,ETH/USDT,long,2026-04-06,2026-05-17,time stop (bez pohybu),45.27,0.00,5464.16
+578,breakout,BTC/USDT,long,2026-04-17,2026-05-22,exit (20d low),-153.48,0.00,6725.85
+571,squeeze,SOL/USDT,long,2026-04-13,2026-05-24,time stop (bez pohybu),-95.44,0.00,5521.10
+575,breakout,GOOGL,long,2026-04-14,2026-05-29,exit (20d low),921.17,0.00,6624.81
+579,breakout,0700.HK,short,2026-04-28,2026-06-02,exit (20d high),-88.65,0.00,4551.31
+577,breakout,NVDA,long,2026-04-15,2026-06-05,exit (20d low),188.55,0.00,6677.32
+585,carry,BTC/USDT,hedge,2026-05-24,2026-06-14,funding negativní (-0.0005 %),-12.78,15.95,12819.24
+590,ema,035420.KS,long,2026-06-14,2026-06-22,stop-loss,-820.50,0.00,7896.54
+583,ema,TSLA,long,2026-05-18,2026-06-27,death cross,-574.82,0.00,7501.28
+588,breakout,SOL/USDT,short,2026-06-02,2026-07-01,exit (20d high),-249.23,0.00,5470.75
+584,breakout,ASML.AS,long,2026-05-22,2026-07-07,exit (20d low),525.56,0.00,7691.42
+595,ema,EWG,long,2026-07-05,2026-07-10,death cross,-177.89,0.00,7970.58
+586,breakout,BTC/USDT,short,2026-06-02,2026-07-14,exit (20d high),129.89,0.00,5470.75
+587,breakout,ETH/USDT,short,2026-06-02,2026-07-14,exit (20d high),-105.25,0.00,5470.75
+567,ema,NVDA,long,2026-04-09,2026-07-17,kill switch (max drawdown),655.44,0.00,6589.66
+568,ema,AVGO,long,2026-04-12,2026-07-17,kill switch (max drawdown),-32.49,0.00,6593.56
+569,ema,ALV.DE,long,2026-04-13,2026-07-17,kill switch (max drawdown),747.22,0.00,6625.31
+570,breakout,QQQ,long,2026-04-13,2026-07-17,kill switch (max drawdown),814.04,0.00,6625.31
+572,ema,SPY,long,2026-04-14,2026-07-17,kill switch (max drawdown),444.57,0.00,6624.81
+573,ema,DIA,long,2026-04-14,2026-07-17,kill switch (max drawdown),460.67,0.00,6624.81
+574,breakout,SPY,long,2026-04-14,2026-07-17,kill switch (max drawdown),444.57,0.00,6624.81
+576,ema,QQQ,long,2026-04-15,2026-07-17,kill switch (max drawdown),585.05,0.00,6677.32
+580,momentum,AMD,long,2026-05-01,2026-07-17,kill switch (max drawdown),3194.33,0.00,8611.70
+581,momentum,2454.TW,long,2026-05-01,2026-07-17,kill switch (max drawdown),2474.31,0.00,8611.70
+582,momentum,000660.KS,long,2026-05-01,2026-07-17,kill switch (max drawdown),3686.31,0.00,8611.70
+589,ema,NESN.SW,long,2026-06-12,2026-07-17,kill switch (max drawdown),545.43,0.00,7938.09
+591,squeeze,BTC/USDT,short,2026-06-22,2026-07-17,kill switch (max drawdown),-2.58,0.00,4169.79
+592,ema,AIR.PA,long,2026-06-27,2026-07-17,kill switch (max drawdown),76.69,0.00,8007.39
+593,carry,BTC/USDT,hedge,2026-06-28,2026-07-17,kill switch (max drawdown),-10.31,24.72,13340.83
+594,ema,DSV.CO,long,2026-07-05,2026-07-17,kill switch (max drawdown),131.66,0.00,7970.58
+600,squeeze,ETH/USDT,long,2026-08-16,2026-08-20,squeeze vybití (pctl 0.92),1466.50,0.00,6198.40
+599,squeeze,BTC/USDT,long,2026-08-16,2026-08-21,squeeze vybití (pctl 0.92),1498.20,0.00,6198.40
+601,squeeze,SOL/USDT,long,2026-08-16,2026-08-21,squeeze vybití (pctl 0.92),1564.29,0.00,6198.40
+596,momentum,BNP.PA,long,2026-08-16,2026-09-01,mimo výběr (měsíční rotace),-813.42,0.00,9297.60
+597,momentum,SAN.MC,long,2026-08-16,2026-09-01,mimo výběr (měsíční rotace),-253.52,0.00,9297.60
+598,momentum,AIR.PA,long,2026-08-16,2026-09-01,mimo výběr (měsíční rotace),-854.99,0.00,9297.60
+603,breakout,BTC/USDT,long,2026-08-19,2026-09-15,exit (20d low),660.48,0.00,7528.09
+606,ema,0388.HK,long,2026-08-20,2026-09-19,death cross,-563.90,0.00,7609.16
+609,basis,BTC/USDT@basis,hedge,2026-08-23,2026-09-25,expirace 2026-09-25,9.37,0.00,12977.42
+617,squeeze,BTC/USDT,long,2026-09-09,2026-09-27,squeeze vybití (pctl 0.81),487.21,0.00,6452.65
+613,momentum,ALV.DE,long,2026-09-01,2026-10-01,mimo výběr (měsíční rotace),-875.98,0.00,9644.87
+608,squeeze,NVDA,long,2026-08-22,2026-10-02,time stop (bez pohybu),558.61,0.00,6473.24
+602,carry,BTC/USDT,hedge,2026-08-16,2026-10-08,funding negativní (-0.0004 %),16.81,54.26,12393.71
+623,breakout,QQQ,long,2026-10-02,2026-10-14,exit (20d low),-249.19,0.00,8187.42
+610,breakout,NVDA,long,2026-08-27,2026-10-15,exit (20d low),-394.13,0.00,7881.33
+615,squeeze,QQQ,long,2026-09-05,2026-10-16,time stop (bez pohybu),-102.62,0.00,6537.25
+618,squeeze,ETH/USDT,long,2026-09-09,2026-10-20,time stop (bez pohybu),-68.67,0.00,6452.65
+624,squeeze,NVDA,long,2026-10-15,2026-10-20,squeeze vybití (pctl 0.83),-42.40,0.00,6540.32
+614,ema,EWZ,long,2026-09-04,2026-10-28,stop-loss,-896.53,0.00,7819.56
+604,breakout,ETH/USDT,long,2026-08-19,2026-10-29,kill switch (max drawdown),-21.45,0.00,7528.09
+605,breakout,SOL/USDT,long,2026-08-19,2026-10-29,kill switch (max drawdown),879.38,0.00,7528.09
+607,ema,SAP.DE,long,2026-08-21,2026-10-29,kill switch (max drawdown),835.26,0.00,7796.37
+611,momentum,SOL/USDT,long,2026-09-01,2026-10-29,kill switch (max drawdown),-448.15,0.00,9644.87
+612,momentum,ETH/USDT,long,2026-09-01,2026-10-29,kill switch (max drawdown),-686.66,0.00,9644.87
+616,ema,ETH/USDT,long,2026-09-06,2026-10-29,kill switch (max drawdown),-842.26,0.00,7899.48
+619,ema,BTC/USDT,long,2026-09-12,2026-10-29,kill switch (max drawdown),48.04,0.00,7742.03
+620,ema,META,long,2026-09-19,2026-10-29,kill switch (max drawdown),-516.79,0.00,7982.51
+621,breakout,BTC/USDT,long,2026-09-21,2026-10-29,kill switch (max drawdown),-852.56,0.00,8333.45
+622,momentum,BTC/USDT,long,2026-10-01,2026-10-29,kill switch (max drawdown),-859.95,0.00,10249.15
+625,ema,ITX.MC,long,2026-10-17,2026-10-29,kill switch (max drawdown),34.85,0.00,7742.39
+626,carry,BTC/USDT,hedge,2026-10-17,2026-10-29,kill switch (max drawdown),-16.63,14.63,12900.76
+627,ema,COST,long,2026-10-24,2026-10-29,kill switch (max drawdown),-78.53,0.00,7706.88
+628,ema,NESN.SW,long,2026-10-25,2026-10-29,kill switch (max drawdown),-104.20,0.00,7663.23
+629,breakout,TSLA,long,2026-10-27,2026-10-29,kill switch (max drawdown),-99.63,0.00,7562.01
+630,squeeze,BTC/USDT,long,2026-10-28,2026-10-29,kill switch (max drawdown),-277.64,0.00,6299.26
+635,breakout,TSLA,long,2026-12-01,2026-12-07,stop-loss,-990.88,0.00,7321.89
+634,carry,BTC/USDT,hedge,2026-11-28,2026-12-08,funding negativní (-0.0008 %),-19.17,6.99,12207.49
+638,squeeze,SOL/USDT,short,2026-12-03,2026-12-10,squeeze vybití (pctl 0.83),565.66,0.00,3654.40

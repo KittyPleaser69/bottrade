@@ -1,0 +1,11 @@
+# Stahovaná data (200+ MB cache z veřejných API — znovu se stáhne při prvním běhu)
+data/*
+!data/sp500_ticker_start_end.csv
+
+# Pracovní soubory (parsery wiki, archivy stránek)
+tmp_wiki/
+
+# Výstup právě probíhajícího běhu (archivované běhy jsou v output_v*/)
+output/
+*.log
+node_modules/

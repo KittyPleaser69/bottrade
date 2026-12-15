@@ -1,0 +1,4 @@
+=== Trading bot — historicka simulace 2020 -> dnes (walk-forward, bez lookaheadu) ===
+Obdobi obchodovani: 2020-01-01 -> 2026-12-15  (warmup od 2019-01-01)
+Stahuji data (verejna API, bez klicu)...
+  OK: 5 krypto symbolu, 2906 dennich svicek (2019-01-01 -> 2026-12-15)
