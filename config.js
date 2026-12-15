@@ -7,7 +7,9 @@
 //  - lokální měny se přepočítávají na USD (FX_MAP) a za každou konverzi se platí FX poplatek (FX_FEE_PCT)
 const SP500 = require("./sp500");
 const GLOBAL_STOCKS = require("./foreign");
-const STOCK_ASSETS = [...new Set([...SP500, ...GLOBAL_STOCKS])];
+// SPY/QQQ: benchmarková ETF (bear brána, BO/SQ univerza) — nejsou ve složení S&P 500,
+// přidána záměrně jako reprezentace trhu (žádný hindsight: existovala dávno před 2020)
+const STOCK_ASSETS = [...new Set([...SP500, ...GLOBAL_STOCKS, "SPY", "QQQ"])];
 
 // Krypto univerzum = top-10 podle market capu k 31.12.2019 (archiv CoinMarketCap přes Wayback
 // Machine — žádný hindsight: SOL v lednu 2020 neexistoval). Vyřazen Tether (stablecoin, #4)
@@ -37,9 +39,9 @@ module.exports = {
   EMA_SHORT: false,              // short na death cross se neosvědčil (whipsawy v bear rally)
   EMA_SHORT_STOP_PCT: 0.10,      // stop nad vstupem pro short
 
-  // Pairs trading (univerzum: krypto + akcie)
-  PAIR_ENABLED: false,           // vypnuto: ztrácí ve všech backtestech (V1 -7,2k, V4 -7,2k)
-  PAIR_UNIVERSE: ["BTC/USDT", "ETH/USDT", "SOL/USDT", "BNB/USDT", "XRP/USDT", "SPY", "QQQ", "AAPL", "MSFT", "NVDA", "AMZN"],
+  // Pairs trading (univerzum: krypto + akcie) — historicky ztrátové, zkouší se znovu na poctivém univerzu
+  PAIR_ENABLED: false,
+  PAIR_UNIVERSE: ["BTC/USDT", "ETH/USDT", "XRP/USDT", "BCH/USDT", "LTC/USDT", "BNB/USDT", "TRX/USDT", "XLM/USDT", "SPY", "QQQ", "AAPL", "MSFT", "NVDA", "AMZN"],
   PAIR_SELECT_WINDOW: 365,
   PAIR_MAX: 3,
   PAIR_PVALUE: 0.05,
@@ -104,6 +106,7 @@ module.exports = {
   TRI_MIN_PROFIT: 0.005,         // minimální zisk cyklu po započtení poplatků
 
   // Fear & Greed (psychologie trhu — kontrarián)
+  FG_ENABLED: false,             // zkouší se znovu na poctivém univerzu
   FG_ASSETS: ["BTC/USDT", "ETH/USDT"],
   FG_BUY: 25,                    // extrémní strach -> nákup dipu
   FG_SELL: 55,                   // neutralizace -> výstup
@@ -136,6 +139,7 @@ module.exports = {
   RS_CATCH_DAYS: 20,
 
   // Sezónnost (bot se učí z minulých let walk-forward)
+  SEAS_ENABLED: false,           // zkouší se znovu na poctivém univerzu
   SEAS_ASSETS: ["BTC/USDT", "ETH/USDT", "SPY", "QQQ"],
   SEAS_MIN_YEARS: 3,
   SEAS_WIN_RATE: 0.667,          // alespoň 2/3 zelených měsíců

@@ -1,6 +1,8 @@
 // Historická simulace: bot "obchoduje" 2020 -> dnes, data vidí jen do daného dne
 const cfg = require("./config");
-const { getPrices, getStockPrices, getFx, getFunding, getFutures, getCrossPairs, alignPrices } = require("./data");
+// varianty běhů bez editace configu: OVERRIDES='{"PAIR_ENABLED":true}' node simulate.js
+if (process.env.OVERRIDES) Object.assign(cfg, JSON.parse(process.env.OVERRIDES));
+const { getPrices, getStockPrices, getFx, getFunding, getFutures, getCrossPairs, getFearGreed, alignPrices } = require("./data");
 const { run, report } = require("./engine");
 
 function lastFriday(year, monthIdx) {
@@ -59,6 +61,11 @@ function quarterlyContracts(end) {
     console.log(`  Krizove pary nedostupne (${e.message}) — triangular vypnuta`);
   }
 
+  // vyřadit aktiva bez dat před alignem (jinak by dostala prázdné/null řádky)
+  const emptyAssets = Object.keys(prices).filter(s => !prices[s] || !prices[s].length);
+  for (const s of emptyAssets) delete prices[s];
+  if (emptyAssets.length) console.log(`  Vyrazeno ${emptyAssets.length} aktiv bez dat (stazeni selhalo)`);
+
   alignPrices(prices, Object.keys(prices));
 
   // FX konverze: zahraniční akcie (lokální měna) -> USD denními kurzy (ffill chybějících dní)
@@ -105,7 +112,17 @@ function quarterlyContracts(end) {
     console.log(`  Funding rates nedostupne (${e.message}) — carry strategie vypnuta`);
   }
 
-  const res = run(cfg, prices, funding);
+  let feargreed = null;
+  if (cfg.FG_ENABLED) {
+    try {
+      feargreed = await getFearGreed();
+      console.log(`  Fear & Greed: OK, ${feargreed.length} dni (${feargreed[0].date} -> ${feargreed[feargreed.length - 1].date})`);
+    } catch (e) {
+      console.log(`  Fear & Greed nedostupny (${e.message}) — strategie vypnuta`);
+    }
+  }
+
+  const res = run(cfg, prices, funding, feargreed);
   report(res, cfg);
 })().catch(e => {
   console.error("CHYBA:", e.message);

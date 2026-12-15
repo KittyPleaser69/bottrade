@@ -1,11 +1,19 @@
 // Denní smyčka: data -> strategie -> risk -> virtuální exekuce -> účetnictví
 const fs = require("fs");
 const path = require("path");
-const { EmaCross, Pairs, Carry, Basis, RsiReversion, Donchian, Momentum, Triangular, Squeeze, RiskShock } = require("./strategies");
+const { EmaCross, Pairs, Carry, Basis, RsiReversion, Donchian, Momentum, Triangular, Squeeze, RiskShock, FearGreed, Seasonality } = require("./strategies");
 const { ema } = require("./indicators");
 const Portfolio = require("./portfolio");
 
 function run(cfg, prices, funding, feargreed) {
+  // vyřadit aktiva bez dat (neúspěšné stažení) — jinak by strategie padaly na undefined
+  for (const s of Object.keys(prices)) {
+    if (!prices[s] || !prices[s].length) delete prices[s];
+  }
+  // seznamy aktiv strategií oříznout na dostupná data
+  for (const key of ["EMA_ASSETS", "BO_ASSETS", "MOM_ASSETS", "SQ_ASSETS", "RSI_ASSETS", "MOM_SHORT_ASSETS", "FG_ASSETS", "SEAS_ASSETS"]) {
+    cfg[key] = (cfg[key] || []).filter(a => prices[a]);
+  }
   const symbols = Object.keys(prices);
   const dates = prices[symbols[0]].map(r => r.date);
   const dateIdx = new Map(dates.map((d, i) => [d, i]));
@@ -31,6 +39,8 @@ function run(cfg, prices, funding, feargreed) {
     new Basis(cfg, prices),
     new Squeeze(cfg, prices),
     ...(cfg.RS_ENABLED ? [new RiskShock(cfg, prices)] : []),
+    ...(cfg.FG_ENABLED ? [new FearGreed(cfg, prices, feargreed)] : []),
+    ...(cfg.SEAS_ENABLED ? [new Seasonality(cfg, prices)] : []),
   ];
   const carry = new Carry(cfg, funding);
   if (carry.enabled) strategies.push(carry);

@@ -15,7 +15,7 @@ Rozdíly jsou jen v zapojení shortů a strategií.
 | V6 | long-only bez pairs/RSI (shorts vypnuty) | 104 124 | +247,1 % | 0,90 | −34,0 % | 15 | 456 |
 | **V7** | **V5 + globální univerzum (EU/Asie titány + ETF)** | **182 884** | **+509,6 %** | **1,21** | −33,9 % | 16 | 572 |
 | V8 | V7 + 73 dalších mega-caps (93 akcií), BO +4 aktiva | 120 954 | +303,2 % | 1,08 | −38,0 % | 15 | 633 |
-| V9 | poctivá univerza (krypto top-10 2019, S&P 500 k 2020, členové 13 indexů) + FX konverze/poplatek + RiskShock | ? | ? | ? | ? | ? | ? |
+| **V9** | **poctivá univerza (krypto top-10 2019, S&P 500 k 2020, 13 indexů) + FX + RiskShock** | **46 808** | **+56,0 %** | **0,44** | −46,4 % | 17 | 7044 |
 
 Archivy equity křivek: `output_v1/` (V1), `output_v5/` (V5), `output_v7/` (V7 — finální).
 
@@ -111,6 +111,31 @@ Verdikty starých běhů (před opravami) — přesně to, co měly opravit:
 Závěr z V7/V8: bot krize zmírňuje (DD −22 % vs −66 %), ale sám v 2022 ztrácí ~20 %
 a 98 % zisku jsou směrové sázky na tituly vybrané se znalostí budoucnosti.
 +509 % je z velké části iluze survivorship biasu.
+
+### V9 — výsledky poctivého běhu (baseline, všechny vyřazené strategie vypnuté)
+
+- **+56,0 % za 7 let (6,6 % p.a.), Sharpe 0,44, max DD −46,4 %, 7044 obchodů, 17 kill switchů.**
+  Survivorship bias měl hodnotu ~9× (509,6 % → 56,0 %).
+- Ročně: 2020 +64,2 %, 2021 **−1,6 %** (V7: +120,6 % — bez SOL/NVDA rally nic),
+  2022 −16,8 %, 2023 +8,0 %, 2024 +24,7 %, 2025 +5,5 %, 2026 **−18,3 %**.
+- Top přispěvatelé PnL: NVDA +7,4k, BNB +6,1k, 336260.KS +5,2k — žádný titul
+  nedominuje jako SOL +72,8k ve V7 (SOL v univerzu vůbec není).
+- PnL strategií: breakout +15,7k, ema +4,6k (6344 malých obchodů), momentum +1,0k,
+  carry +0,9k, triarb +0,4k, basis +0,1k, riskshock −1,0k, squeeze −3,4k.
+- Stresové testy: 2022 −16,8 % (koš −63,5 %), 2026 −18,0 % (koš −48,4 %),
+  krizový max DD −30,7 % vs koš −65,9 %.
+- Atribuce: arbitráž/funding 7,6 % zisku (vs 1,9 % ve V7) — stále převážně směrové.
+- **Všechna tři kritéria stále NESPLNĚNA**, ale směr je správný: 2022 se zlepšil
+  (−21,1 % → −16,8 %), podíl arbitráže vzrostl 4×. Hlavní nový problém: max DD −46,4 %
+  (kill switch resetuje peak, ale křivka se po krizích nevzpamatuje nad stará maxima).
+
+### V9 varianty — návrat vyřazených strategií (na poctivém univerzu)
+
+Spouští se `node variants.js` (OVERRIDES přes env, archivy `output_v9pairs/` atd.):
+- `v9pairs`: PAIR_ENABLED (kointegrační páry z poctivého univerza 14 aktiv)
+- `v9rsi`: RSI reversion
+- `v9shorts`: EMA death-cross shorty + momentum shorty (pod bear bránou)
+- `v9fgseas`: Fear & Greed kontrarián + sezónnost (nově zapojeny do engine za vlajkami)
 
 ## Roční srovnání
 

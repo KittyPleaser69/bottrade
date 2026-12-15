@@ -37,7 +37,9 @@ a cachují se do `data/*.json` — opakovaný běh je rychlý.
 
 | Soubor | Účel |
 |---|---|
-| `simulate.js` | Vstupní bod: stažení dat, kvartální futures kontrakty, spuštění simulace |
+| `simulate.js` | Vstupní bod: stažení dat, kvartální futures kontrakty, spuštění simulace (varianty přes env `OVERRIDES`) |
+| `variants.js` | Spustí izolované varianty s dříve vyřazenými strategiemi a archivuje je |
+| `compare.js` | Side-by-side srovnání běhů (headline, roky, stresové testy, atribuce, kritéria) |
 | `engine.js` | Denní smyčka: data → strategie → risk → virtuální exekuce → účetnictví; report + CSV |
 | `strategies.js` | Všechny strategie (třídy s metodou `orders(d, i, pf)` vracející signály) |
 | `indicators.js` | Indikátory bez lookaheadu (EMA, ADX, RSI, ADF, Donchian, Bollinger…) |
@@ -92,27 +94,23 @@ Historie experimentů se shorty (co fungovalo a co ne) je v `docs/EXPERIMENTY.md
 - **Náklady:** poplatky spot 0,1 % / perp 0,05 % + slippage 0,05 % (`FEE_*`, `SLIPPAGE`)
   + FX poplatek 0,2 % za konverzi měny u zahraničních akcií (`FX_FEE_PCT`)
 
-## Poslední výsledky (V7 — finální konfigurace)
+## Poslední výsledky (V9 — poctivý běh)
 
-Simulace 2020-01-01 → 2026-12-14, start 30 000 USDT:
+Simulace 2020-01-01 → 2026-12-14, start 30 000 USDT, poctivá historická univerza
+(krypto top-10 k 2019, S&P 500 k 2020, členové 13 indexů, FX přepočet + poplatek, RiskShock):
 
-- **Konečná equity: 182 884 USDT (+509,6 %, anualizovaně 29,7 %)**
-- Sharpe 1,21, max drawdown −33,9 %, 572 obchodů, 16 kill switchů
-- Nejlepší rok 2021 (+120,6 %), nejhorší 2022 (−20,8 %)
-- PnL podle regionu: krypto +90,8k · US +36,1k · Asie +17,8k · regionální ETF +5,7k · Evropa +1,8k
+- **Konečná equity: 46 808 USDT (+56,0 %, anualizovaně 6,6 %)**
+- Sharpe 0,44, max drawdown −46,4 %, 7044 obchodů, 17 kill switchů
+- Ročně: 2020 +64,2 % · 2021 −1,6 % · 2022 −16,8 % · 2023 +8,0 % · 2024 +24,7 % · 2025 +5,5 % · 2026 −18,3 %
 
-**Poctivý verdikt (stresové testy, `node analyze.js output_v7`):** +509 % je převážně
-směrová beta, ne opakovatelná alfa:
-- 2022: bot −21,1 % vs koš BTC/SPY/NVDA/QQQ −63,5 % — bot ztratil, i když míň než trh
-- 2026: bot +0,8 % vs koš −48,4 %
-- Max DD v krizích: bot −21,7 % vs koš −65,9 % (kritérium „pod 20 %“ těsně nesplněno)
-- Atribuce: jen 1,9 % zisku z funding/arbitráže, 98,1 % ze směrových sázek
-  (top přispěvatelé SOL +72,8k a NVDA +23,5k — přesně ty tituly, které v lednu 2020
-  nikdo nemohl vybrat)
-
-V9 odstraňuje tři námitky: historická univerza bez survivorship biasu (krypto top-10 2019,
-S&P 500 k 2020, členové indexů), FX konverze + poplatek, RiskShock obrana. Verdikt V9
-viz `docs/EXPERIMENTY.md`.
+**Poctivý verdikt (stresové testy, `node compare.js`):**
+- 2022/2026: bot −16,8 % / −18,0 % vs koš BTC/SPY/NVDA/QQQ −63,5 % / −48,4 % — krize zmírňuje, ale sám ztrácí
+- Max DD v krizích: bot −30,7 % vs koš −65,9 %
+- Atribuce: 7,6 % zisku z funding/arbitráže, 92,4 % ze směrových sázek
+- Srovnání s V7 (+509,6 %): rozdíl je právě survivorship bias — V7 profitoval ze SOL (+72,8k)
+  a NVDA (+23,5k), titulů vybraných se znalostí budoucnosti. V9 je poctivý obrázek:
+  metoda funguje jako zmírňovač krizí (DD −31 % vs −66 % u buy-and-hold), ale není to
+  automat na peníze a tři kritéria „vyplatí se použít“ zatím nesplňuje.
 
 Srovnání všech experimentálních běhů: `docs/EXPERIMENTY.md`.
 
@@ -132,5 +130,5 @@ Srovnání všech experimentálních běhů: `docs/EXPERIMENTY.md`.
 - Zahraniční indexy: aktuální složení (Wikipedie 2026), nikoliv historické k 2020 —
   residuální survivorship bias pro zahraniční akcie (S&P 500 a krypto jsou historicky poctivé)
 - Pairs trading (vypnutý) potřebuje jiný přístup (např. kratší okna, half-life filtr)
-- Fear & Greed a Sezónnost jsou v `strategies.js` připravené, ale nezapojené
-  (RiskShock je od V9 zapojen; data: `getFearGreed()` v `data.js` už existuje)
+- Fear & Greed a Sezónnost jsou zapojené za vlajkami (`FG_ENABLED`, `SEAS_ENABLED`) —
+  testují se ve variantách běhů (`node variants.js`)
