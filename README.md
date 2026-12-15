@@ -23,6 +23,58 @@ Zahraniční tituly se stahují z Yahoo Finance (tickery jako `ASML.AS`, `7203.T
 a **přepočítávají se na USD** denními FX kurzy z Yahoo (10 měnových párů, ffill chybějících dní)
 s FX poplatkem 0,2 % za konverzi (otevření + zavření).
 
+## Tři vytknuté chyby a jak jsou opraveny
+
+Původní backtest (+509,6 % za 7 let) trpěl třemi chybami. Tady je každá z nich, její
+oprava a důkaz z opraveného běhu V9:
+
+### 1. Survivorship / Look-Ahead Bias ve watchlistu
+**Chyba:** v lednu 2020 nikdo nevěděl, že NVDA, Novo Nordisk a SOL budou vítězové dekády.
+Backtest je vybral se znalostí výsledků 2020–2026 — proto +509 %.
+
+**Oprava:** univerzum tvoří jen to, co bylo známé na přelomu 2019/2020:
+- krypto = top-10 podle market capu k 31. 12. 2019 (archiv CoinMarketCap; SOL neexistoval,
+  BSV delistovaný z Binance, Tether je stablecoin),
+- US akcie = historické složení S&P 500 k 2020-01-01 vč. později krachujících (SIVB, FRC…),
+- zahraničí = členové 13 indexů (zbytkový limit: aktuální složení, viz Známé limity).
+
+**Důkaz:** V9 dává **+56,0 %** místo +509,6 %. Ve V7 vydělal samotný SOL +72,8k USDT —
+v poctivém univerzu V9 vůbec není.
+
+### 2. Cross-Market exekuce a měnový drag
+**Chyba:** akcie v Tokiu/Tchaj-wanu/Soulu/Curychu se obchodovaly v lokálních měnách bez
+přepočtu — JPY, TWD, KRW, CHF, EUR, GBP, DKK, HKD, INR, AUD se ignorovaly a FX náklady
+(rozsahy, konverze, více brokerů) se nemodelovaly.
+
+**Oprava:** všechny zahraniční série se přepočítávají na USD denními FX kurzy z Yahoo
+(10 párů, ffill chybějících dní) a za každou konverzi se platí **FX poplatek 0,2 %**
+při otevření i zavření pozice (`FX_FEE_PCT`, `portfolio.js`). Zbývající limity:
+denní close kurzy (ne intradenní spread) a borrow fee u shortů akcií se nemodelují.
+
+**Důkaz:** V9 běží s FX přepočtem + poplatkem pro ~930 zahraničních aktiv (log: „FX konverze: 930").
+
+### 3. Stresové testy 2022 a 2026
+**Chyba:** headline číslo ignorovalo chování v krizích. Bot, který jede dolů s trhem,
+je jen leveraged beta.
+
+**Oprava:** `analyze.js` a `compare.js` měří přímo v oknech 2022 (bear) a 2026 (bear Q4):
+výnos bota vs equal-weight koš BTC/SPY/NVDA/QQQ, max DD uvnitř okna a atribuci zisku
+(funding/arbitráž vs směrové sázky). Navíc je zapojená RiskShock obrana
+(SPY −5 %/5 dní → zavřít krypto longy + 10denní zákaz vstupů).
+
+**Výsledky V9 (poctivý běh):**
+
+| Kritérium | Bot V9 | Koš BTC/SPY/NVDA/QQQ | Splněno? |
+|---|---|---|---|
+| 2022 | −16,8 % | −63,5 % | ne (limit: zůstat ~na nule) |
+| 2026 | −18,0 % | −48,4 % | ne |
+| Max DD v krizích | −30,7 % | −65,9 % | ne (limit 20 %) |
+| Podíl arbitráže/fundingu | 7,6 % (V7: 1,9 %) | — | ne (limit 50 %) |
+
+Bot krize výrazně zmírňuje (DD −31 % vs −66 % u buy-and-hold), ale **není to automat na
+peníze** — všechny tři kritéria zatím nesplňuje. To je poctivý závěr; srovnání všech běhů
+a variant: `docs/EXPERIMENTY.md`.
+
 ## Rychlý start
 
 ```bash
