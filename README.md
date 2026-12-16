@@ -207,6 +207,7 @@ Rozbor ročních výsledků V11 (příčiny propadů + návrhy na zlepšení): `
 - `docs/EXPERIMENTY.md` — srovnání všech experimentálních běhů
 - `docs/BENCHMARK.md` — srovnání V10/V11 s trhem (SPY/QQQ/NVDA/BTC buy-and-hold) + audit alfa a návrh změn
 - `docs/V11_ROCNI_ROZBOR.md` — roční rozbor V11: příčiny propadů (drawdowny, PnL po strategiích) a návrhy na zlepšení
+- `docs/METODIKA.md` — metodika: na čem a jak simulace běží, datový model, příkazy, jak pokračovat (handoff)
 
 ## Známé limity
 
