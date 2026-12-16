@@ -20,7 +20,7 @@ Rozdíly jsou jen v zapojení shortů a strategií.
 | V9+rsi | V9 + RSI reversion | 49 420 | +64,7 % | 0,49 | −46,5 % | 17 | 7063 |
 | V9+shorty | V9 + EMA/MOM shorty | 55 596 | +85,3 % | 0,55 | −41,6 % | 15 | 12 323 |
 | V9+fg+seas | V9 + Fear & Greed + sezónnost | 56 245 | +87,5 % | 0,56 | −43,5 % | 17 | 7173 |
-| V10 | V9 + všechny vyřazené metody najednou | ? | ? | ? | ? | ? | ? |
+| V10 | V9 + všechny vyřazené metody najednou | **61 167** | **+103,9 %** | **0,61** | −40,6 % | 15 | 12 563 |
 
 Archivy equity křivek: `output_v1/` (V1), `output_v5/` (V5), `output_v7/` (V7 — finální).
 
@@ -156,6 +156,30 @@ path-dependent a hrozí přefitování na toto konkrétní období.
 
 Nejlepší krizová čísla: v9shorts 2022 **−15,7 %**, v9fgseas 2026 **−12,8 %** —
 kritérium „zůstat ~na nule v krizích“ stále nesplňuje žádná varianta.
+
+### V10 — všechny vyřazené metody najednou (nejlepší poctivý běh)
+
+- **+103,9 % (10,8 % p.a.), Sharpe 0,61, max DD −40,6 %, 15 kill switchů.**
+- Ročně: 2020 +59,5 %, 2021 −4,3 %, 2022 −20,9 %, 2023 +18,5 %, 2024 +35,7 %,
+  2025 +9,1 %, **2026 −3,7 %** (nejlepší 2026 ze všech poctivých běhů — téměř na nule).
+- PnL strategií: breakout +21,3k, momentum +21,1k (baseline: +1,0k), season +2,3k,
+  squeeze +0,7k, rsi +0,4k — ale pairs **−6,7k**, fg **−4,2k**, ema (se shorty) **−3,7k**.
+  Kombinace hedgeů zvedla breakout/momentum o ~40k, zatímco sama ztratila ~15k —
+  čistý efekt je kladný, ale závisí na interakcích, ne na alfa jednotlivých metod.
+- Kritéria: 2022 −20,9 % / 2026 −3,7 % (koš −63,5 % / −48,4 %) — kritérium 1 skoro
+  splněno pro 2026, 2022 ne; krizový DD −25,4 % vs −65,9 %; arbitráž 5,5 %.
+  **Všechna tři kritéria stále NESPLNĚNA.**
+
+### Závěr experimentů
+
+1. **Survivorship bias měl hodnotu ~9×** (+509,6 % → +56,0 %). Kdo ukazuje backtest na
+   dnešních mega-caps, ukazuje iluzi.
+2. Poctivý bot (+56 % baseline, +104 % s všemi metodami) krize zmírňuje (DD −25 až −31 %
+   vs −66 % u buy-and-hold), ale **nevydělává v krizích** — 2022 zůstává −16 až −21 %.
+3. Znovuzapojené metody (pairs, fg, EMA shorty) samy o sobě stále ztrácí; jejich přínos
+   jde přes portfolio efekty a je path-dependent — na jiné období se nemusí opakovat.
+4. Atribuce zůstává směrová (arbitráž/funding jen 5–8 % zisku) — opakovatelnost
+   výsledků NENÍ zaručena ani u V10.
 
 ## Roční srovnání
 

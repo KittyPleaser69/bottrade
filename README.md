@@ -146,23 +146,28 @@ Historie experimentů se shorty (co fungovalo a co ne) je v `docs/EXPERIMENTY.md
 - **Náklady:** poplatky spot 0,1 % / perp 0,05 % + slippage 0,05 % (`FEE_*`, `SLIPPAGE`)
   + FX poplatek 0,2 % za konverzi měny u zahraničních akcií (`FX_FEE_PCT`)
 
-## Poslední výsledky (V9 — poctivý běh)
+## Poslední výsledky (V9/V10 — poctivé běhy)
 
 Simulace 2020-01-01 → 2026-12-14, start 30 000 USDT, poctivá historická univerza
 (krypto top-10 k 2019, S&P 500 k 2020, členové 13 indexů, FX přepočet + poplatek, RiskShock):
 
-- **Konečná equity: 46 808 USDT (+56,0 %, anualizovaně 6,6 %)**
-- Sharpe 0,44, max drawdown −46,4 %, 7044 obchodů, 17 kill switchů
-- Ročně: 2020 +64,2 % · 2021 −1,6 % · 2022 −16,8 % · 2023 +8,0 % · 2024 +24,7 % · 2025 +5,5 % · 2026 −18,3 %
+| Běh | Equity | Výnos | Sharpe | Max DD | Kill |
+|---|---|---|---|---|---|
+| V9 (baseline) | 46 808 | +56,0 % | 0,44 | −46,4 % | 17 |
+| V9+shorty | 55 596 | +85,3 % | 0,55 | −41,6 % | 15 |
+| V9+fg+seas | 56 245 | +87,5 % | 0,56 | −43,5 % | 17 |
+| **V10 (všechny metody)** | **61 167** | **+103,9 %** | **0,61** | −40,6 % | 15 |
+
+V10 ročně: 2020 +59,5 % · 2021 −4,3 % · 2022 −20,9 % · 2023 +18,5 % · 2024 +35,7 % · 2025 +9,1 % · 2026 −3,7 %
 
 **Poctivý verdikt (stresové testy, `node compare.js`):**
-- 2022/2026: bot −16,8 % / −18,0 % vs koš BTC/SPY/NVDA/QQQ −63,5 % / −48,4 % — krize zmírňuje, ale sám ztrácí
-- Max DD v krizích: bot −30,7 % vs koš −65,9 %
-- Atribuce: 7,6 % zisku z funding/arbitráže, 92,4 % ze směrových sázek
+- 2022/2026 (V10): bot −20,9 % / −3,7 % vs koš BTC/SPY/NVDA/QQQ −63,5 % / −48,4 % — krize výrazně zmírňuje, 2026 skoro na nule, 2022 stále ztrátový
+- Max DD v krizích (V10): −25,4 % vs koš −65,9 %
+- Atribuce: jen 5–8 % zisku z funding/arbitráže — zbytek směrové sázky, opakovatelnost nezaručena
 - Srovnání s V7 (+509,6 %): rozdíl je právě survivorship bias — V7 profitoval ze SOL (+72,8k)
-  a NVDA (+23,5k), titulů vybraných se znalostí budoucnosti. V9 je poctivý obrázek:
-  metoda funguje jako zmírňovač krizí (DD −31 % vs −66 % u buy-and-hold), ale není to
-  automat na peníze a tři kritéria „vyplatí se použít“ zatím nesplňuje.
+  a NVDA (+23,5k), titulů vybraných se znalostí budoucnosti. Poctivý bot funguje jako
+  zmírňovač krizí, ale není to automat na peníze — tři kritéria „vyplatí se použít“
+  zatím nesplňuje (detaily v `docs/EXPERIMENTY.md`).
 
 Srovnání všech experimentálních běhů: `docs/EXPERIMENTY.md`.
 
