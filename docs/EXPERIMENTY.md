@@ -16,6 +16,11 @@ Rozdíly jsou jen v zapojení shortů a strategií.
 | **V7** | **V5 + globální univerzum (EU/Asie titány + ETF)** | **182 884** | **+509,6 %** | **1,21** | −33,9 % | 16 | 572 |
 | V8 | V7 + 73 dalších mega-caps (93 akcií), BO +4 aktiva | 120 954 | +303,2 % | 1,08 | −38,0 % | 15 | 633 |
 | **V9** | **poctivá univerza (krypto top-10 2019, S&P 500 k 2020, 13 indexů) + FX + RiskShock** | **46 808** | **+56,0 %** | **0,44** | −46,4 % | 17 | 7044 |
+| V9+pairs | V9 + pairs trading | 51 443 | +71,5 % | 0,51 | −44,6 % | 16 | 7175 |
+| V9+rsi | V9 + RSI reversion | 49 420 | +64,7 % | 0,49 | −46,5 % | 17 | 7063 |
+| V9+shorty | V9 + EMA/MOM shorty | 55 596 | +85,3 % | 0,55 | −41,6 % | 15 | 12 323 |
+| V9+fg+seas | V9 + Fear & Greed + sezónnost | 56 245 | +87,5 % | 0,56 | −43,5 % | 17 | 7173 |
+| V10 | V9 + všechny vyřazené metody najednou | ? | ? | ? | ? | ? | ? |
 
 Archivy equity křivek: `output_v1/` (V1), `output_v5/` (V5), `output_v7/` (V7 — finální).
 
@@ -132,10 +137,25 @@ a 98 % zisku jsou směrové sázky na tituly vybrané se znalostí budoucnosti.
 ### V9 varianty — návrat vyřazených strategií (na poctivém univerzu)
 
 Spouští se `node variants.js` (OVERRIDES přes env, archivy `output_v9pairs/` atd.):
-- `v9pairs`: PAIR_ENABLED (kointegrační páry z poctivého univerza 14 aktiv)
-- `v9rsi`: RSI reversion
-- `v9shorts`: EMA death-cross shorty + momentum shorty (pod bear bránou)
-- `v9fgseas`: Fear & Greed kontrarián + sezónnost (nově zapojeny do engine za vlajkami)
+
+| Varianta | Výnos | Sharpe | Max DD | Přímý PnL znovuzapojené metody |
+|---|---|---|---|---|
+| baseline V9 | +56,0 % | 0,44 | −46,4 % | — |
+| `v9pairs` | +71,5 % | 0,51 | −44,6 % | pairs **−5,9k** (146 obchodů) |
+| `v9rsi` | +64,7 % | 0,49 | −46,5 % | rsi −0,5k (14 obchodů — skoro nespouští) |
+| `v9shorts` | +85,3 % | 0,55 | −41,6 % | EMA shorty **−5,0k** (5682 obchodů, ztrátové každý rok vč. 2022); MOM shorty se nikdy nespustily (0 obchodů) |
+| `v9fgseas` | +87,5 % | 0,56 | −43,5 % | fg **−6,2k**, season +2,3k |
+
+**Klíčové zjištění:** žádná ze znovuzapojených metod nevydělává sama o sobě — všechny
+(pairs, EMA shorty, fg) mají přímý PnL záporný, stejně jako v historii. Přesto **všechny
+čtyři varianty porazily baseline** (+8 až +31 pb): zisk vzniká dynamikou portfolia —
+hedgované pozice mění načasování kill switchů a rozdělení hotovosti (breakout 15,7k → 19,7k
+ve v9shorts, momentum 1,0k → 14,5k ve v9fgseas). Je to stejný efekt jako V5 vs V6
+(bráněné shorty netto ztrácí, ale jako hedge zlepšují celek) — a stejně tak je to
+path-dependent a hrozí přefitování na toto konkrétní období.
+
+Nejlepší krizová čísla: v9shorts 2022 **−15,7 %**, v9fgseas 2026 **−12,8 %** —
+kritérium „zůstat ~na nule v krizích“ stále nesplňuje žádná varianta.
 
 ## Roční srovnání
 

@@ -1,0 +1,175 @@
+=== Trading bot — historicka simulace 2020 -> dnes (walk-forward, bez lookaheadu) ===
+Obdobi obchodovani: 2020-01-01 -> 2026-12-15  (warmup od 2019-01-01)
+Stahuji data (verejna API, bez klicu)...
+  OK: 10 krypto symbolu, 2906 dennich svicek (2019-01-01 -> 2026-12-15)
+  OK: akcie/ETF 1381/1451 dostupnych (zbytek vynechan)
+  OK: kvartální futures — 23 kontraktu (2021-03-26 -> 2026-09-25)
+  Pár EOS/BTC vynechán (data jen do 2025-05-26)
+  Pár XTZ/BTC vynechán (data jen do 2026-10-30)
+  Pár XLM/BTC vynechán (data jen do 2026-05-22)
+  Pár EOS/ETH vynechán (data jen do 2025-05-26)
+  Pár XRP/BNB vynechán (data jen do 2026-07-24)
+  Pár BCH/BNB vynechán (data jen do 2026-05-08)
+  Pár LTC/BNB vynechán (data jen do 2026-08-21)
+  Pár EOS/BNB vynechán (data jen do 2023-10-20)
+  Pár XLM/BNB vynechán (data jen do 2024-03-08)
+  Pár XTZ/BNB vynechán (data jen do 2023-05-26)
+  OK: krizove pary ETH/BTC, XRP/BTC, BCH/BTC, LTC/BTC, BNB/BTC, TRX/BTC, XRP/ETH, LTC/ETH, BNB/ETH, TRX/ETH, XLM/ETH, TRX/BNB — triangular aktivní
+  Vyrazeno 70 aktiv bez dat (stazeni selhalo)
+  FX konverze: 930 zahranicnich aktiv na USD (10/10 párů OK)
+  Funding rates (BTC/USDT): OK, 2572 dni (2019-12-01 -> 2026-12-15)
+
+========== VYSLEDEK SIMULACE ==========
+Obdobi:  2020-01-01 -> 2026-12-14  (2540 dni)
+Kapital: 30 000,00 USDT -> 55 596,38 USDT
+Vynos:   85.32 %   (anualizovane 9.27 %)
+Max DD:  -41.55 %   Sharpe: 0.55
+Obchodu: 12323   (win rate 37 %)
+Kill switch: 15x (2020-09-23, 2020-12-23, 2021-02-23, 2021-04-22, 2021-07-30, 2021-09-29, 2021-12-10, 2022-07-29, 2023-10-01, 2024-08-05, 2025-02-02, 2026-03-04, 2026-06-05, 2026-07-29, 2026-11-03)
+Vypnute strategie: pairs, rsi
+
+Roky:
+  2020:   55.67 %   maxDD  -13.03 %   (2133 obchodu)
+  2021:   -1.90 %   maxDD  -29.19 %   (989 obchodu)
+  2022:  -15.74 %   maxDD  -17.35 %   (1665 obchodu)
+  2023:   18.12 %   maxDD  -10.76 %   (2029 obchodu)
+  2024:   25.39 %   maxDD  -13.00 %   (1840 obchodu)
+  2025:   17.98 %   maxDD  -17.24 %   (1577 obchodu)
+  2026:  -17.57 %   maxDD  -30.28 %   (2090 obchodu)
+
+Vybrane pary: zadne (zadny par neprosel testem p<0.05)
+
+Vysledky podle strategie:
+  Donchian breakout     19 694,14 USDT   (160 obchodu)
+  Momentum rotace        7 732,13 USDT   (165 obchodu)
+  EMA cross                966,87 USDT   (11625 obchodu)
+  Funding carry            886,84 USDT   (43 obchodu)
+  Triangular               455,77 USDT   (135 obchodu)
+  Basis (futures)          192,37 USDT   (24 obchodu)
+  riskshock             -1 094,89 USDT   (35 obchodu)
+  Squeeze               -1 699,38 USDT   (136 obchodu)
+
+Triangular skener: max denni prilezitost 1.22 % (2020-03-12), nad prahem 135 dni
+
+Otevrene pozice na konci (78):
+  ema      USB                  od 2026-12-03  open PnL 4,99 USDT
+  ema      6701.T               od 2026-12-03  open PnL 1,53 USDT
+  ema      MAXHEALTH.NS         od 2026-12-03  open PnL -0,58 USDT
+  breakout BTC/USDT             od 2026-12-03  open PnL 305,60 USDT
+  breakout XRP/USDT             od 2026-12-03  open PnL 279,05 USDT
+  momentum 180640.KS            od 2026-12-03  open PnL -1 432,15 USDT
+  momentum 6532.T               od 2026-12-03  open PnL -152,75 USDT
+  momentum GMAB.CO              od 2026-12-03  open PnL -511,29 USDT
+  ema      FTNT                 od 2026-12-04  open PnL -2,95 USDT
+  ema      MCD                  od 2026-12-04  open PnL 0,45 USDT
+  ema      SYY                  od 2026-12-04  open PnL -3,52 USDT
+  ema      UNI.MC               od 2026-12-04  open PnL 1,01 USDT
+  ema      2388.HK              od 2026-12-04  open PnL 2,55 USDT
+  ema      0066.HK              od 2026-12-04  open PnL 0,30 USDT
+  ema      BEL.NS               od 2026-12-04  open PnL 0,22 USDT
+  breakout ETH/USDT             od 2026-12-04  open PnL 45,94 USDT
+  ema      HON                  od 2026-12-05  open PnL -2,00 USDT
+  ema      IBM                  od 2026-12-05  open PnL -0,05 USDT
+  ema      OXY                  od 2026-12-05  open PnL 5,11 USDT
+  ema      BTRW.L               od 2026-12-05  open PnL 1,36 USDT
+  ema      HOLN.SW              od 2026-12-05  open PnL -2,02 USDT
+  ema      IDR.MC               od 2026-12-05  open PnL 0,36 USDT
+  ema      BMPS.MI              od 2026-12-05  open PnL 0,58 USDT
+  ema      6501.T               od 2026-12-05  open PnL -2,78 USDT
+  ema      8604.T               od 2026-12-05  open PnL 2,58 USDT
+  ema      2413.T               od 2026-12-05  open PnL -2,57 USDT
+  ema      HDFCLIFE.NS          od 2026-12-05  open PnL 2,12 USDT
+  ema      ABF.L                od 2026-12-06  open PnL 1,78 USDT
+  ema      HWDN.L               od 2026-12-06  open PnL -0,78 USDT
+  ema      8304.T               od 2026-12-06  open PnL 2,46 USDT
+  ema      9433.T               od 2026-12-06  open PnL -0,91 USDT
+  ema      097950.KS            od 2026-12-06  open PnL -0,29 USDT
+  ema      007340.KS            od 2026-12-06  open PnL 4,83 USDT
+  ema      HINDUNILVR.NS        od 2026-12-06  open PnL -0,77 USDT
+  ema      NOC                  od 2026-12-07  open PnL -0,13 USDT
+  ema      NTRS                 od 2026-12-07  open PnL 4,14 USDT
+  ema      HEI.DE               od 2026-12-07  open PnL -2,03 USDT
+  ema      003240.KS            od 2026-12-07  open PnL 1,68 USDT
+  ema      1928.T               od 2026-12-08  open PnL 0,68 USDT
+  ema      3692.HK              od 2026-12-08  open PnL 0,19 USDT
+  ema      001800.KS            od 2026-12-08  open PnL -2,15 USDT
+  ema      INFY.NS              od 2026-12-08  open PnL -1,64 USDT
+  ema      RBREW.CO             od 2026-12-09  open PnL -1,28 USDT
+  ema      CMCSA                od 2026-12-10  open PnL -0,41 USDT
+  ema      CCC.L                od 2026-12-10  open PnL 1,31 USDT
+  ema      MRO.L                od 2026-12-10  open PnL 1,89 USDT
+  ema      8233.T               od 2026-12-10  open PnL 1,05 USDT
+  ema      FISV                 od 2026-12-11  open PnL 0,14 USDT
+  ema      LDOS                 od 2026-12-11  open PnL -0,62 USDT
+  ema      LNC                  od 2026-12-11  open PnL -3,81 USDT
+  ema      M                    od 2026-12-11  open PnL -0,30 USDT
+  ema      BAB.L                od 2026-12-11  open PnL -0,59 USDT
+  ema      SAB.MC               od 2026-12-11  open PnL -0,06 USDT
+  ema      0857.HK              od 2026-12-11  open PnL 0,58 USDT
+  ema      022100.KS            od 2026-12-11  open PnL -1,29 USDT
+  ema      207940.KS            od 2026-12-11  open PnL 2,48 USDT
+  riskshock BTC/USDT             od 2026-12-11  open PnL -76,73 USDT
+  ema      ATO                  od 2026-12-12  open PnL -0,48 USDT
+  ema      FE                   od 2026-12-12  open PnL 0,25 USDT
+  ema      HIG                  od 2026-12-12  open PnL 0,47 USDT
+  ema      MB.MI                od 2026-12-12  open PnL -0,44 USDT
+  ema      6724.T               od 2026-12-12  open PnL -0,80 USDT
+  ema      004990.KS            od 2026-12-12  open PnL 0,11 USDT
+  ema      CSCO                 od 2026-12-13  open PnL 0,54 USDT
+  ema      NCLH                 od 2026-12-13  open PnL -2,46 USDT
+  ema      PFG                  od 2026-12-13  open PnL -2,61 USDT
+  ema      GRF.MC               od 2026-12-13  open PnL -0,46 USDT
+  ema      298050.KS            od 2026-12-13  open PnL 1,43 USDT
+  ema      BAJAJFINSV.NS        od 2026-12-13  open PnL 0,73 USDT
+  ema      CHTR                 od 2026-12-14  open PnL -0,08 USDT
+  ema      DOV                  od 2026-12-14  open PnL -0,08 USDT
+  ema      ETR                  od 2026-12-14  open PnL -0,08 USDT
+  ema      TDG                  od 2026-12-14  open PnL -0,08 USDT
+  ema      VNO                  od 2026-12-14  open PnL -0,08 USDT
+  ema      ABN.AS               od 2026-12-14  open PnL -0,18 USDT
+  ema      JD.L                 od 2026-12-14  open PnL -0,18 USDT
+  ema      003550.KS            od 2026-12-14  open PnL -0,18 USDT
+  breakout NVDA                 od 2026-12-14  open PnL -3,34 USDT
+
+Equity krivka:
+  ▁▁▁▁▁▂▃▄▃▃▄▃▄▄▅▅▄▄▄▄▃▃▃▃▃▃▃▂▂▂▂▂▂▂▂▂▃▃▃▃▂▃▃▃▄▄▅▄▄▃▄▅▅▆▅▅▅▆▇▇▇▇▇▇█▇██▇▆▆▆▅
+
+Udalosti:
+  2020-02-15: denní ztráta -2.41 % — nové vstupy zablokovány
+  2020-02-24: denní ztráta -3.00 % — nové vstupy zablokovány
+  2020-02-25: denní ztráta -2.71 % — nové vstupy zablokovány
+  2020-03-13: denní ztráta -1.73 % — nové vstupy zablokovány
+  2020-03-17: denní ztráta -1.97 % — nové vstupy zablokovány
+  2020-03-24: denní ztráta -6.22 % — nové vstupy zablokovány
+  2020-03-25: denní ztráta -1.90 % — nové vstupy zablokovány
+  2020-03-26: denní ztráta -1.98 % — nové vstupy zablokovány
+  2020-04-06: denní ztráta -2.17 % — nové vstupy zablokovány
+  2020-04-08: denní ztráta -1.65 % — nové vstupy zablokovány
+  2020-04-28: denní ztráta -1.93 % — nové vstupy zablokovány
+  2020-05-27: denní ztráta -1.56 % — nové vstupy zablokovány
+  2020-06-15: denní ztráta -1.86 % — nové vstupy zablokovány
+  2020-08-11: denní ztráta -2.07 % — nové vstupy zablokovány
+  2020-08-14: nedostatek hotovosti pro ema HAL (42 > 26)
+  2020-08-14: nedostatek hotovosti pro ema MOS (42 > 26)
+  2020-08-15: nedostatek hotovosti pro ema TRV (42 > -24)
+  2020-08-15: nedostatek hotovosti pro ema TXT (42 > -24)
+  2020-08-15: nedostatek hotovosti pro ema 034220.KS (42 > -24)
+  2020-08-16: nedostatek hotovosti pro ema 086280.KS (42 > -199)
+  2020-08-17: nedostatek hotovosti pro ema 0992.HK (43 > -309)
+  2020-08-17: nedostatek hotovosti pro ema 090430.KS (43 > -309)
+  2020-08-18: denní ztráta -2.50 % — nové vstupy zablokovány
+  2020-08-19: nedostatek hotovosti pro ema 033780.KS (42 > -433)
+  2020-08-20: nedostatek hotovosti pro ema MU (0 > -218)
+  ... (+442 dalších)
+  2026-05-27: denní ztráta -1.51 % — nové vstupy zablokovány
+  2026-05-28: denní ztráta -1.68 % — nové vstupy zablokovány
+  2026-06-02: denní ztráta -2.42 % — nové vstupy zablokovány
+  2026-06-05: KILL SWITCH — pokles -10 % od maxima, pauza 30 dni
+  2026-07-07: denní ztráta -2.05 % — nové vstupy zablokovány
+  2026-07-08: denní ztráta -1.78 % — nové vstupy zablokovány
+  2026-07-13: denní ztráta -2.43 % — nové vstupy zablokovány
+  2026-07-28: denní ztráta -2.07 % — nové vstupy zablokovány
+  2026-07-29: KILL SWITCH — pokles -10 % od maxima, pauza 30 dni
+  2026-11-03: KILL SWITCH — pokles -10 % od maxima, pauza 30 dni
+
+Vystupy: output/equity.csv, output/trades.csv
