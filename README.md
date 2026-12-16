@@ -104,7 +104,8 @@ a cachují se do `data/*.json` — opakovaný běh je rychlý.
 
 1. Mark-to-market pozic → záznam equity křivky
 2. **Bear brána** — globální režim pro shorty (SPY/BTC pod EMA200, viz `BEAR_*`)
-3. **Kill switch** — pokles −10 % od maxima → zavřít vše, 30denní pauza, reset maxima
+3. **Kill switch** — pokles o vol-scaled práh (úměrný realizované volatilitě) → zavřít vše,
+   30denní pauza, reset maxima (V11; dříve pevné −10 %)
 4. Stop-lossy (pro long pod stopem, pro short nad stopem)
 5. Signály strategií: nejdřív uzavření pozic a instantní zisky (triangular)
 6. **Denní loss limit** (−1,5 %) → zákaz nových vstupů
@@ -140,13 +141,13 @@ Historie experimentů se shorty (co fungovalo a co ne) je v `docs/EXPERIMENTY.md
 
 ## Risk management
 
-- **Kill switch:** pokles equity −10 % od maxima → zavřít vše, 30denní pauza (`MAX_DRAWDOWN`, `KILL_PAUSE_DAYS`)
+- **Kill switch (V11):** pokles o práh úměrný realizované volatilitě (`KILL_VOL_MULT`, `KILL_DD_MIN/MAX`) → zavřít vše, 30denní pauza; vol-scaled škálování pozic (`TARGET_VOL`, `RISK_SCALAR_MIN/MAX`) nahradilo pevné `MAX_DRAWDOWN`
 - **Denní loss limit:** denní pokles −1,5 % → zákaz nových vstupů (`DAILY_LOSS_LIMIT`)
 - **Stopy:** každá pozice má stop-loss (long pod vstupem, short nad vstupem)
 - **Náklady:** poplatky spot 0,1 % / perp 0,05 % + slippage 0,05 % (`FEE_*`, `SLIPPAGE`)
   + FX poplatek 0,2 % za konverzi měny u zahraničních akcií (`FX_FEE_PCT`)
 
-## Poslední výsledky (V9/V10 — poctivé běhy)
+## Poslední výsledky (V9/V10/V11 — poctivé běhy)
 
 Simulace 2020-01-01 → 2026-12-14, start 30 000 USDT, poctivá historická univerza
 (krypto top-10 k 2019, S&P 500 k 2020, členové 13 indexů, FX přepočet + poplatek, RiskShock):
@@ -156,11 +157,35 @@ Simulace 2020-01-01 → 2026-12-14, start 30 000 USDT, poctivá historická univ
 | V9 (baseline) | 46 808 | +56,0 % | 0,44 | −46,4 % | 17 |
 | V9+shorty | 55 596 | +85,3 % | 0,55 | −41,6 % | 15 |
 | V9+fg+seas | 56 245 | +87,5 % | 0,56 | −43,5 % | 17 |
-| **V10 (všechny metody)** | **61 167** | **+103,9 %** | **0,61** | −40,6 % | 15 |
+| V10 (všechny metody) | 61 167 | +103,9 % | 0,61 | −40,6 % | 15 |
+| **V11 (vol-scaled risk)** | **94 494** | **+215,0 %** | **0,81** | −51,8 % | 8 |
 
-V10 ročně: 2020 +59,5 % · 2021 −4,3 % · 2022 −20,9 % · 2023 +18,5 % · 2024 +35,7 % · 2025 +9,1 % · 2026 −3,7 %
+### V11 — co je nového a co z něj plyne
 
-**Poctivý verdikt (stresové testy, `node compare.js`):**
+V11 = V10 + **vol-scaled risk management**: škálování pozic podle realizované volatility
+(`TARGET_VOL 0.25`, `RISK_SCALAR 0.25–1.5`), **vol-scaled kill switch** (práh úměrný
+realizované volatilitě místo pevného `MAX_DRAWDOWN`) a **trendový filtr momentum longů**
+(long jen nad vlastní EMA200). Cíl: nadčasovost bez pevných prahů laděných na 2020–2026.
+
+V11 ročně: 2020 +85,4 % · 2021 +19,7 % · 2022 −25,1 % · 2023 +18,0 % · 2024 +14,2 % · 2025 +9,6 % · 2026 +28,4 %
+
+PnL strategií: momentum +24,3k · EMA +22,1k · breakout +21,9k · carry +1,5k · basis +0,8k · squeeze −5,7k
+
+**Poprvé nad trhem:** +215,0 % > SPY +116,0 % a QQQ +195,8 % (srovnání v `docs/BENCHMARK.md`).
+
+**Ale poctivě — žádná statisticky průkazná alfa:**
+1. Výkon je z velké části **krypto beta × páka** (RISK_SCALAR až 1,5×): pasivní 50/50
+   SPY/BTC by za stejné okno dal +323 % — bot tak zaostává i za tupým držením vlastních aktiv.
+2. Sharpe 0,81 vs trh 0,65/0,75 — rozdíl při 7letém okně **není průkazný** (SE ≈ 0,32).
+3. Drawdown −51,8 % je **hlubší** než oba indexy (−34/−36 %); skok V10→V11 jde z velké části
+   na vrub páky (DD se škáloval skoro proporcionálně: −40,6 % → −51,8 %).
+4. ~70 delistovaných akcií v datech chybí → akciové strategie jsou v backtestu nadhodnocené.
+
+Jediný obhajitelný skill V11 je **řízení ocasu**, ne výnos: 2022 −25 % (BTC −64 %),
+2026 +28 % (BTC −48 %). V9→V10→V11 = tři verze laděné na stejném okně 2020–2026 —
+skutečný test by byl walk-forward (trénink 2020–2023, slepý běh 2024–2026).
+
+**Verdikt V10 (stresové testy, `node compare.js`):**
 - 2022/2026 (V10): bot −20,9 % / −3,7 % vs koš BTC/SPY/NVDA/QQQ −63,5 % / −48,4 % — krize výrazně zmírňuje, 2026 skoro na nule, 2022 stále ztrátový
 - Max DD v krizích (V10): −25,4 % vs koš −65,9 %
 - Atribuce: jen 5–8 % zisku z funding/arbitráže — zbytek směrové sázky, opakovatelnost nezaručena
@@ -177,8 +202,9 @@ Srovnání všech experimentálních běhů: `docs/EXPERIMENTY.md`.
 - `output/trades.csv` — uzavřené obchody (`dir` = long/short/hedge/instant)
 - `output/run_log.txt` — konzolový report posledního běhu
 - `output_v1/` — archiv původního long-only běhu (baseline pro srovnání)
+- `output_v11/` — archiv běhu V11 (equity.csv, trades.csv, run_log.txt)
 - `docs/EXPERIMENTY.md` — srovnání všech experimentálních běhů
-- `docs/BENCHMARK.md` — srovnání V10 s trhem (SPY/QQQ/NVDA/BTC buy-and-hold) + návrh změn
+- `docs/BENCHMARK.md` — srovnání V10/V11 s trhem (SPY/QQQ/NVDA/BTC buy-and-hold) + audit alfa a návrh změn
 
 ## Známé limity
 
