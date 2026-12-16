@@ -1,0 +1,371 @@
+=== Trading bot — historicka simulace 2020 -> dnes (walk-forward, bez lookaheadu) ===
+Obdobi obchodovani: 2020-01-01 -> 2026-12-15  (warmup od 2019-01-01)
+Stahuji data (verejna API, bez klicu)...
+  OK: 10 krypto symbolu, 2906 dennich svicek (2019-01-01 -> 2026-12-15)
+  ABC: nedostupne (HTTP 404) — vynechano
+  ABMD: nedostupne (HTTP 404) — vynechano
+  ADS: nedostupne (HTTP 404) — vynechano
+  AES: nedostupne (fetch failed) — vynechano
+  AGN: nedostupne (HTTP 404) — vynechano
+  ALXN: nedostupne (HTTP 404) — vynechano
+  ANTM: nedostupne (HTTP 404) — vynechano
+  ARNC: nedostupne (HTTP 404) — vynechano
+  ATVI: nedostupne (HTTP 404) — vynechano
+  AVB: nedostupne (fetch failed) — vynechano
+  BK: nedostupne (fetch failed) — vynechano
+  BLL: nedostupne (HTTP 404) — vynechano
+  CERN: nedostupne (HTTP 404) — vynechano
+  COG: nedostupne (HTTP 404) — vynechano
+  CTL: nedostupne (HTTP 404) — vynechano
+  CTXS: nedostupne (HTTP 404) — vynechano
+  CXO: nedostupne (HTTP 404) — vynechano
+  DFS: nedostupne (HTTP 404) — vynechano
+  DISCA: nedostupne (HTTP 404) — vynechano
+  DISCK: nedostupne (HTTP 404) — vynechano
+  DISH: nedostupne (HTTP 404) — vynechano
+  DRE: nedostupne (HTTP 404) — vynechano
+  EA: nedostupne (fetch failed) — vynechano
+  EQR: nedostupne (fetch failed) — vynechano
+  ETFC: nedostupne (fetch failed) — vynechano
+  FBHS: nedostupne (fetch failed) — vynechano
+  FLIR: nedostupne (fetch failed) — vynechano
+  FLT: nedostupne (fetch failed) — vynechano
+  FRC: nedostupne (fetch failed) — vynechano
+  GPS: nedostupne (fetch failed) — vynechano
+  HBI: nedostupne (fetch failed) — vynechano
+  HES: nedostupne (fetch failed) — vynechano
+  HFC: nedostupne (fetch failed) — vynechano
+  HOLX: nedostupne (fetch failed) — vynechano
+  IPG: nedostupne (fetch failed) — vynechano
+  JNPR: nedostupne (fetch failed) — vynechano
+  JWN: nedostupne (fetch failed) — vynechano
+  K: nedostupne (fetch failed) — vynechano
+  KSU: nedostupne (fetch failed) — vynechano
+  LEG: nedostupne (fetch failed) — vynechano
+  MMC: nedostupne (fetch failed) — vynechano
+  MRO: nedostupne (fetch failed) — vynechano
+  MXIM: nedostupne (fetch failed) — vynechano
+  MYL: nedostupne (fetch failed) — vynechano
+  NBL: nedostupne (fetch failed) — vynechano
+  NLOK: nedostupne (fetch failed) — vynechano
+  NLSN: nedostupne (fetch failed) — vynechano
+  PBCT: nedostupne (fetch failed) — vynechano
+  PEAK: nedostupne (fetch failed) — vynechano
+  PKI: nedostupne (fetch failed) — vynechano
+  PXD: nedostupne (fetch failed) — vynechano
+  QRVO: nedostupne (fetch failed) — vynechano
+  RE: nedostupne (fetch failed) — vynechano
+  RTN: nedostupne (fetch failed) — vynechano
+  SEE: nedostupne (fetch failed) — vynechano
+  SIVB: nedostupne (fetch failed) — vynechano
+  TIF: nedostupne (fetch failed) — vynechano
+  TWTR: nedostupne (fetch failed) — vynechano
+  UTX: nedostupne (fetch failed) — vynechano
+  VAR: nedostupne (fetch failed) — vynechano
+  VIAC: nedostupne (fetch failed) — vynechano
+  WBA: nedostupne (fetch failed) — vynechano
+  WCG: nedostupne (fetch failed) — vynechano
+  WLTW: nedostupne (fetch failed) — vynechano
+  WRK: nedostupne (fetch failed) — vynechano
+  XEC: nedostupne (fetch failed) — vynechano
+  XLNX: nedostupne (fetch failed) — vynechano
+  BT.A.L: nedostupne (fetch failed) — vynechano
+  NDA.CO: nedostupne (fetch failed) — vynechano
+  BAJAJ.NS: nedostupne (fetch failed) — vynechano
+  OK: akcie/ETF 1381/1451 dostupnych (zbytek vynechan)
+  Futures BTC/USDT:200327 nedostupné (fetch failed)
+  Futures BTC/USDT:200626 nedostupné (fetch failed)
+  Futures BTC/USDT:200925 nedostupné (fetch failed)
+  Futures BTC/USDT:201225 nedostupné (fetch failed)
+  OK: kvartální futures — 23 kontraktu (2021-03-26 -> 2026-09-25)
+  OK: krizove pary ETH/BTC, XRP/BTC, BCH/BTC, LTC/BTC — triangular aktivní
+  Vyrazeno 70 aktiv bez dat (stazeni selhalo)
+  FX konverze: 930 zahranicnich aktiv na USD (10/10 párů OK)
+  Funding rates (BTC/USDT): OK, 2603 dni (2019-11-01 -> 2026-12-16)
+
+========== VYSLEDEK SIMULACE ==========
+Obdobi:  2020-01-01 -> 2026-12-14  (2540 dni)
+Kapital: 30 000,00 USDT -> 94 494,21 USDT
+Vynos:   214.98 %   (anualizovane 17.92 %)
+Max DD:  -51.80 %   Sharpe: 0.81
+Obchodu: 6643   (win rate 37 %)
+Kill switch: 8x (2020-03-17, 2021-06-11, 2021-10-11, 2022-04-26, 2022-09-13, 2023-10-03, 2025-04-02, 2026-08-21)
+Vypnute strategie: pairs, rsi
+
+Roky:
+  2020:   85.36 %   maxDD  -17.34 %   (437 obchodu)
+  2021:   19.71 %   maxDD  -35.13 %   (913 obchodu)
+  2022:  -25.13 %   maxDD  -25.79 %   (893 obchodu)
+  2023:   18.03 %   maxDD  -16.10 %   (1046 obchodu)
+  2024:   14.17 %   maxDD  -13.52 %   (971 obchodu)
+  2025:    9.61 %   maxDD  -19.99 %   (1077 obchodu)
+  2026:   28.36 %   maxDD  -26.39 %   (1306 obchodu)
+
+Vybrane pary: zadne (zadny par neprosel testem p<0.05)
+
+Vysledky podle strategie:
+  Momentum rotace       24 349,32 USDT   (142 obchodu)
+  EMA cross             22 062,02 USDT   (6167 obchodu)
+  Donchian breakout     21 872,21 USDT   (122 obchodu)
+  Funding carry          1 480,66 USDT   (34 obchodu)
+  Basis (futures)          844,01 USDT   (23 obchodu)
+  riskshock             -1 102,21 USDT   (39 obchodu)
+  Squeeze               -5 699,90 USDT   (116 obchodu)
+
+Triangular skener: max denni prilezitost 0.43 % (2023-12-28), nad prahem 0 dni
+
+Otevrene pozice na konci (211):
+  ema      4704.T               od 2026-09-22  open PnL 19,59 USDT
+  ema      GN.CO                od 2026-09-24  open PnL 27,15 USDT
+  ema      0836.HK              od 2026-09-29  open PnL -2,16 USDT
+  ema      030000.KS            od 2026-10-01  open PnL 8,30 USDT
+  ema      TEL                  od 2026-10-03  open PnL -11,32 USDT
+  ema      006280.KS            od 2026-10-07  open PnL -5,85 USDT
+  ema      ACN                  od 2026-10-08  open PnL 17,22 USDT
+  ema      DXC                  od 2026-10-08  open PnL 22,18 USDT
+  ema      MAR                  od 2026-10-09  open PnL 16,70 USDT
+  ema      RSG                  od 2026-10-09  open PnL 17,84 USDT
+  ema      WRB                  od 2026-10-10  open PnL 1,51 USDT
+  ema      CHD                  od 2026-10-11  open PnL 17,14 USDT
+  ema      HLT                  od 2026-10-11  open PnL 14,71 USDT
+  ema      CAP.PA               od 2026-10-11  open PnL 6,67 USDT
+  ema      CME                  od 2026-10-12  open PnL 18,94 USDT
+  ema      KMI                  od 2026-10-12  open PnL -8,92 USDT
+  ema      MDLZ                 od 2026-10-14  open PnL 0,69 USDT
+  ema      PG                   od 2026-10-14  open PnL 13,96 USDT
+  ema      ULVR.L               od 2026-10-14  open PnL 4,67 USDT
+  ema      CBOE                 od 2026-10-16  open PnL 21,07 USDT
+  ema      SHL.DE               od 2026-10-16  open PnL 1,70 USDT
+  ema      WKL.AS               od 2026-10-16  open PnL 14,73 USDT
+  ema      9983.T               od 2026-10-16  open PnL 0,23 USDT
+  ema      AJG                  od 2026-10-17  open PnL 8,28 USDT
+  ema      REN.AS               od 2026-10-17  open PnL 9,67 USDT
+  ema      REL.L                od 2026-10-17  open PnL 10,36 USDT
+  ema      3092.T               od 2026-10-17  open PnL -3,30 USDT
+  ema      OR.PA                od 2026-10-18  open PnL 10,73 USDT
+  ema      000080.KS            od 2026-10-18  open PnL 9,67 USDT
+  ema      CL                   od 2026-10-19  open PnL 3,09 USDT
+  ema      PVH                  od 2026-10-19  open PnL 12,80 USDT
+  ema      RL                   od 2026-10-19  open PnL 0,87 USDT
+  ema      4506.T               od 2026-10-19  open PnL 3,45 USDT
+  ema      AIG                  od 2026-10-20  open PnL -11,51 USDT
+  ema      AMCR                 od 2026-10-20  open PnL -7,08 USDT
+  ema      ITW                  od 2026-10-20  open PnL -1,83 USDT
+  ema      CTEC.L               od 2026-10-20  open PnL 22,59 USDT
+  ema      AMC.AX               od 2026-10-20  open PnL -4,96 USDT
+  ema      AFL                  od 2026-10-21  open PnL -7,91 USDT
+  ema      APD                  od 2026-10-21  open PnL -4,30 USDT
+  ema      AWK                  od 2026-10-21  open PnL 20,13 USDT
+  ema      BF-B                 od 2026-10-21  open PnL 1,44 USDT
+  ema      BR                   od 2026-10-21  open PnL 9,99 USDT
+  ema      MUV2.DE              od 2026-10-21  open PnL -0,77 USDT
+  ema      ED                   od 2026-10-23  open PnL -0,11 USDT
+  ema      OMC                  od 2026-10-23  open PnL 8,86 USDT
+  ema      TFX                  od 2026-10-23  open PnL 22,21 USDT
+  ema      GALD.SW              od 2026-10-23  open PnL -3,46 USDT
+  ema      ENG.MC               od 2026-10-23  open PnL 2,87 USDT
+  ema      AMT                  od 2026-10-24  open PnL 0,14 USDT
+  ema      COST                 od 2026-10-24  open PnL 3,21 USDT
+  ema      MCO                  od 2026-10-24  open PnL -3,38 USDT
+  ema      HEIA.AS              od 2026-10-24  open PnL 5,89 USDT
+  ema      CPG.L                od 2026-10-24  open PnL 4,41 USDT
+  ema      EVRG                 od 2026-10-25  open PnL -3,95 USDT
+  ema      JKHY                 od 2026-10-25  open PnL -6,03 USDT
+  ema      MAS                  od 2026-10-25  open PnL 5,68 USDT
+  ema      PNW                  od 2026-10-25  open PnL -8,93 USDT
+  ema      ZURN.SW              od 2026-10-25  open PnL 0,92 USDT
+  ema      LIN                  od 2026-10-27  open PnL -1,98 USDT
+  ema      LMT                  od 2026-10-27  open PnL -2,52 USDT
+  ema      FRE.DE               od 2026-10-27  open PnL 8,04 USDT
+  ema      COLO-B.CO            od 2026-10-27  open PnL -3,72 USDT
+  ema      HCLTECH.NS           od 2026-10-27  open PnL 11,55 USDT
+  ema      ZAL.DE               od 2026-10-28  open PnL 2,38 USDT
+  ema      WMT                  od 2026-10-30  open PnL -0,95 USDT
+  ema      BLND.L               od 2026-10-30  open PnL -2,46 USDT
+  ema      EXPN.L               od 2026-10-30  open PnL 3,06 USDT
+  ema      7203.T               od 2026-10-30  open PnL 10,19 USDT
+  ema      SPG                  od 2026-10-31  open PnL 3,89 USDT
+  ema      WM                   od 2026-10-31  open PnL 2,44 USDT
+  ema      LSEG.L               od 2026-10-31  open PnL 7,58 USDT
+  ema      SLHN.SW              od 2026-10-31  open PnL -6,29 USDT
+  ema      BXB.AX               od 2026-10-31  open PnL 0,92 USDT
+  ema      VFC                  od 2026-11-01  open PnL -3,70 USDT
+  ema      4507.T               od 2026-11-01  open PnL 9,48 USDT
+  ema      DRREDDY.NS           od 2026-11-01  open PnL 4,56 USDT
+  momentum GMAB.CO              od 2026-11-01  open PnL -867,53 USDT
+  ema      ABT                  od 2026-11-02  open PnL -6,59 USDT
+  ema      LAND.L               od 2026-11-02  open PnL 0,03 USDT
+  ema      0823.HK              od 2026-11-02  open PnL -1,18 USDT
+  ema      EXR                  od 2026-11-04  open PnL -3,59 USDT
+  ema      KMB                  od 2026-11-04  open PnL -4,17 USDT
+  ema      PPG                  od 2026-11-04  open PnL -8,22 USDT
+  ema      SBUX                 od 2026-11-04  open PnL -5,01 USDT
+  ema      SHW                  od 2026-11-04  open PnL -5,73 USDT
+  ema      STE                  od 2026-11-04  open PnL 0,17 USDT
+  ema      AUTO.L               od 2026-11-04  open PnL -4,11 USDT
+  ema      AENA.MC              od 2026-11-04  open PnL -3,40 USDT
+  ema      9020.T               od 2026-11-04  open PnL 6,22 USDT
+  ema      YUM                  od 2026-11-07  open PnL 4,41 USDT
+  ema      NG.L                 od 2026-11-07  open PnL -3,40 USDT
+  ema      GEBN.SW              od 2026-11-07  open PnL -3,48 USDT
+  ema      1113.HK              od 2026-11-07  open PnL 1,76 USDT
+  ema      BSE.NS               od 2026-11-07  open PnL 8,17 USDT
+  breakout XRP/USDT             od 2026-11-07  open PnL 1 230,66 USDT
+  ema      AEE                  od 2026-11-08  open PnL -5,04 USDT
+  ema      D                    od 2026-11-08  open PnL -5,78 USDT
+  ema      DUK                  od 2026-11-08  open PnL -0,81 USDT
+  ema      AZN.L                od 2026-11-08  open PnL -2,10 USDT
+  ema      005300.KS            od 2026-11-08  open PnL -1,00 USDT
+  breakout ETH/USDT             od 2026-11-08  open PnL 1 205,08 USDT
+  ema      AEP                  od 2026-11-09  open PnL -3,69 USDT
+  breakout NVDA                 od 2026-11-09  open PnL 1 121,70 USDT
+  ema      PHM                  od 2026-11-10  open PnL -7,15 USDT
+  ema      UPS                  od 2026-11-10  open PnL -2,02 USDT
+  ema      INDIGO.NS            od 2026-11-10  open PnL 6,15 USDT
+  ema      AOS                  od 2026-11-11  open PnL -1,59 USDT
+  ema      IR                   od 2026-11-11  open PnL -2,26 USDT
+  ema      LNT                  od 2026-11-11  open PnL -4,03 USDT
+  ema      XEL                  od 2026-11-11  open PnL -3,97 USDT
+  ema      CS.PA                od 2026-11-11  open PnL -2,46 USDT
+  ema      IAG.L                od 2026-11-11  open PnL -1,33 USDT
+  ema      IAG.MC               od 2026-11-11  open PnL -1,38 USDT
+  ema      TRYG.CO              od 2026-11-11  open PnL 0,58 USDT
+  ema      TCS.NS               od 2026-11-11  open PnL 5,45 USDT
+  ema      BAJFINANCE.NS        od 2026-11-12  open PnL 0,02 USDT
+  ema      EFX                  od 2026-11-13  open PnL -6,91 USDT
+  ema      SAN.PA               od 2026-11-13  open PnL 6,99 USDT
+  ema      ALC.SW               od 2026-11-13  open PnL 0,44 USDT
+  ema      6367.T               od 2026-11-14  open PnL -1,57 USDT
+  ema      ULTRACEMCO.NS        od 2026-11-14  open PnL 1,89 USDT
+  breakout BTC/USDT             od 2026-11-14  open PnL 973,35 USDT
+  ema      0012.HK              od 2026-11-15  open PnL -2,12 USDT
+  ema      2020.HK              od 2026-11-15  open PnL 3,44 USDT
+  ema      9633.HK              od 2026-11-15  open PnL 5,58 USDT
+  ema      AXISBANK.NS          od 2026-11-15  open PnL 8,77 USDT
+  ema      KHC                  od 2026-11-16  open PnL -2,24 USDT
+  ema      SO                   od 2026-11-16  open PnL -1,99 USDT
+  ema      APOLLOHOSP.NS        od 2026-11-16  open PnL 7,48 USDT
+  ema      EICHERMOT.NS         od 2026-11-16  open PnL 9,07 USDT
+  ema      LT.NS                od 2026-11-16  open PnL 2,01 USDT
+  ema      TRENT.NS             od 2026-11-16  open PnL 0,31 USDT
+  ema      INDA                 od 2026-11-16  open PnL 2,56 USDT
+  ema      HD                   od 2026-11-17  open PnL 0,03 USDT
+  ema      ORLY                 od 2026-11-17  open PnL -2,45 USDT
+  ema      STZ                  od 2026-11-17  open PnL -2,39 USDT
+  ema      RI.PA                od 2026-11-17  open PnL -2,91 USDT
+  ema      302440.KS            od 2026-11-17  open PnL -1,84 USDT
+  ema      GRASIM.NS            od 2026-11-17  open PnL 2,88 USDT
+  ema      TCL.AX               od 2026-11-17  open PnL -3,70 USDT
+  ema      AZO                  od 2026-11-18  open PnL -4,30 USDT
+  ema      NI                   od 2026-11-18  open PnL -4,82 USDT
+  ema      TSN                  od 2026-11-18  open PnL -2,13 USDT
+  ema      SBIN.NS              od 2026-11-18  open PnL 0,10 USDT
+  breakout SPY                  od 2026-11-19  open PnL 86,04 USDT
+  breakout QQQ                  od 2026-11-19  open PnL 67,48 USDT
+  ema      CLX                  od 2026-11-20  open PnL 4,82 USDT
+  ema      EXC                  od 2026-11-20  open PnL -4,40 USDT
+  ema      SUNPHARMA.NS         od 2026-11-20  open PnL 5,07 USDT
+  ema      AVIO.MI              od 2026-11-21  open PnL 3,15 USDT
+  ema      M&M.NS               od 2026-11-21  open PnL 0,06 USDT
+  ema      326030.KS            od 2026-11-22  open PnL 3,01 USDT
+  ema      HDFCBANK.NS          od 2026-11-23  open PnL 5,52 USDT
+  ema      ES                   od 2026-11-24  open PnL -4,97 USDT
+  ema      RED.MC               od 2026-11-24  open PnL -0,26 USDT
+  ema      CIPLA.NS             od 2026-11-24  open PnL 6,97 USDT
+  ema      TATACONSUM.NS        od 2026-11-24  open PnL 1,04 USDT
+  ema      CMG                  od 2026-11-25  open PnL 0,51 USDT
+  ema      LOW                  od 2026-11-25  open PnL -3,80 USDT
+  ema      RELIANCE.NS          od 2026-11-25  open PnL -5,31 USDT
+  ema      VMC                  od 2026-11-26  open PnL -2,93 USDT
+  ema      009420.KS            od 2026-11-26  open PnL 14,74 USDT
+  ema      AON                  od 2026-11-27  open PnL -10,31 USDT
+  ema      8253.T               od 2026-11-28  open PnL -3,31 USDT
+  ema      ITC.NS               od 2026-11-29  open PnL -1,78 USDT
+  ema      GD                   od 2026-12-01  open PnL 1,28 USDT
+  ema      1802.T               od 2026-12-01  open PnL -0,37 USDT
+  ema      7733.T               od 2026-12-01  open PnL -0,73 USDT
+  ema      SBILIFE.NS           od 2026-12-01  open PnL -7,36 USDT
+  momentum 180640.KS            od 2026-12-01  open PnL -3 250,75 USDT
+  momentum 6532.T               od 2026-12-01  open PnL 50,62 USDT
+  ema      SMIN.L               od 2026-12-02  open PnL 1,40 USDT
+  ema      1721.T               od 2026-12-02  open PnL -1,83 USDT
+  ema      1177.HK              od 2026-12-02  open PnL -1,55 USDT
+  ema      ASIANPAINT.NS        od 2026-12-02  open PnL 2,30 USDT
+  ema      MARUTI.NS            od 2026-12-02  open PnL -0,10 USDT
+  ema      6701.T               od 2026-12-03  open PnL 3,50 USDT
+  ema      MAXHEALTH.NS         od 2026-12-03  open PnL -1,32 USDT
+  ema      FTNT                 od 2026-12-04  open PnL -6,72 USDT
+  ema      MCD                  od 2026-12-04  open PnL 1,02 USDT
+  ema      SYY                  od 2026-12-04  open PnL -8,01 USDT
+  ema      BEL.NS               od 2026-12-04  open PnL 0,50 USDT
+  ema      HON                  od 2026-12-05  open PnL -4,53 USDT
+  ema      IBM                  od 2026-12-05  open PnL -0,12 USDT
+  ema      HOLN.SW              od 2026-12-05  open PnL -4,58 USDT
+  ema      IDR.MC               od 2026-12-05  open PnL 0,81 USDT
+  ema      6501.T               od 2026-12-05  open PnL -6,29 USDT
+  ema      HDFCLIFE.NS          od 2026-12-05  open PnL 4,80 USDT
+  ema      097950.KS            od 2026-12-06  open PnL -0,66 USDT
+  ema      007340.KS            od 2026-12-06  open PnL 11,11 USDT
+  ema      HINDUNILVR.NS        od 2026-12-06  open PnL -1,78 USDT
+  ema      NOC                  od 2026-12-07  open PnL -0,29 USDT
+  ema      HEI.DE               od 2026-12-07  open PnL -4,59 USDT
+  ema      003240.KS            od 2026-12-07  open PnL 3,78 USDT
+  ema      3692.HK              od 2026-12-08  open PnL 0,44 USDT
+  ema      001800.KS            od 2026-12-08  open PnL -4,98 USDT
+  ema      INFY.NS              od 2026-12-08  open PnL -3,80 USDT
+  ema      RBREW.CO             od 2026-12-09  open PnL -2,91 USDT
+  ema      CMCSA                od 2026-12-10  open PnL -0,93 USDT
+  ema      MRO.L                od 2026-12-10  open PnL 4,29 USDT
+  ema      004990.KS            od 2026-12-12  open PnL 0,22 USDT
+  riskshock BTC/USDT             od 2026-12-12  open PnL -228,61 USDT
+  ema      CSCO                 od 2026-12-13  open PnL 1,08 USDT
+  ema      NCLH                 od 2026-12-13  open PnL -4,92 USDT
+  ema      298050.KS            od 2026-12-13  open PnL 2,85 USDT
+  ema      BAJAJFINSV.NS        od 2026-12-13  open PnL 1,46 USDT
+  ema      CHTR                 od 2026-12-14  open PnL -0,16 USDT
+  ema      TDG                  od 2026-12-14  open PnL -0,16 USDT
+  ema      VNO                  od 2026-12-14  open PnL -0,16 USDT
+  ema      003550.KS            od 2026-12-14  open PnL -0,37 USDT
+
+Equity krivka:
+  ▁▁▁▁▁▁▂▂▂▂▃▄▄▅▇▅▅▅▅▄▄▄▄▃▃▃▃▃▂▂▂▂▂▂▂▂▃▃▃▃▃▃▃▃▄▃▄▄▃▃▄▄▄▄▄▃▃▄▄▄▄▄▄▅▆▆██▇▇▇▇▆
+
+Udalosti:
+  2020-02-15: denní ztráta -3.39 % — nové vstupy zablokovány
+  2020-02-24: denní ztráta -4.62 % — nové vstupy zablokovány
+  2020-02-25: denní ztráta -4.44 % — nové vstupy zablokovány
+  2020-02-27: denní ztráta -1.84 % — nové vstupy zablokovány
+  2020-03-17: KILL SWITCH — pokles 15.0 % od maxima (realizovana vol 14 %), pauza 30 dni
+  2020-04-20: denní ztráta -1.60 % — nové vstupy zablokovány
+  2020-05-31: nedostatek hotovosti pro carry BTC/USDT (2424 > 315)
+  2020-06-01: nedostatek hotovosti pro momentum 6920.T (3734 > 1012)
+  2020-06-01: nedostatek hotovosti pro momentum FMG.AX (3734 > 1012)
+  2020-06-01: nedostatek hotovosti pro carry BTC/USDT (2490 > 1012)
+  2020-06-02: nedostatek hotovosti pro carry BTC/USDT (2240 > 727)
+  2020-06-03: nedostatek hotovosti pro carry BTC/USDT (2260 > 480)
+  2020-06-04: nedostatek hotovosti pro squeeze NVDA (2231 > 33)
+  2020-06-04: nedostatek hotovosti pro carry BTC/USDT (2231 > 33)
+  2020-06-05: nedostatek hotovosti pro ema ALGN (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema AMCR (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema LIN (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema LMT (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema MCHP (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema QCOM (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema UNP (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema URI (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema DBK.DE (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema G1A.DE (39 > 33)
+  2020-06-05: nedostatek hotovosti pro ema PHIA.AS (39 > 33)
+  ... (+2362 dalších)
+  2026-08-20: nedostatek hotovosti pro breakout XRP/USDT (7267 > 3677)
+  2026-08-21: KILL SWITCH — pokles 15.1 % od maxima (realizovana vol 15 %), pauza 30 dni
+  2026-10-15: denní ztráta -1.51 % — nové vstupy zablokovány
+  2026-10-22: denní ztráta -1.83 % — nové vstupy zablokovány
+  2026-10-26: denní ztráta -2.01 % — nové vstupy zablokovány
+  2026-10-29: denní ztráta -1.55 % — nové vstupy zablokovány
+  2026-11-03: denní ztráta -2.51 % — nové vstupy zablokovány
+  2026-11-05: denní ztráta -3.27 % — nové vstupy zablokovány
+  2026-11-06: denní ztráta -2.63 % — nové vstupy zablokovány
+  2026-12-11: denní ztráta -2.06 % — nové vstupy zablokovány
+
+Vystupy: output/equity.csv, output/trades.csv

@@ -214,3 +214,11 @@ kritérium „zůstat ~na nule v krizích“ stále nesplňuje žádná varianta
    pocházelo ze směrových sázek na SOL/NVDA — tj. z titulů vybraných se znalostí
    budoucnosti. Kritéria „zůstat v krizích ~na nule“ a „arbitráž jako hlavní zdroj“
    V7/V8 nesplnily.
+
+## Srovnání s trhem
+
+V10 (+103,9 %) za 7 let **neporáží** pasivní S&P 500 (+116,0 %) a má horší Sharpe
+(0,51 vs 0,65) i hlubší drawdown (−40,6 % vs −34,1 %); proti QQQ (+195,8 %) a BTC
+(+530,5 %) propadá řádově. Bot poráží index jen v 2020 a 2024 a jeho jediné vítězství
+je proti high-beta koši v krizích. Detaily, roční tabulky a návrh změn:
+**`docs/BENCHMARK.md`**.

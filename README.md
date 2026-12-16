@@ -178,6 +178,7 @@ Srovnání všech experimentálních běhů: `docs/EXPERIMENTY.md`.
 - `output/run_log.txt` — konzolový report posledního běhu
 - `output_v1/` — archiv původního long-only běhu (baseline pro srovnání)
 - `docs/EXPERIMENTY.md` — srovnání všech experimentálních běhů
+- `docs/BENCHMARK.md` — srovnání V10 s trhem (SPY/QQQ/NVDA/BTC buy-and-hold) + návrh změn
 
 ## Známé limity
 

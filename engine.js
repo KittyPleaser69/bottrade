@@ -50,6 +50,8 @@ function run(cfg, prices, funding, feargreed) {
   const kills = [];
   let pausedUntil = null;
   let lastCloses = null;
+  let prevEq = null;
+  const dailyRets = [];
 
   for (const d of tradeDates) {
     const i = dateIdx.get(d);
@@ -70,21 +72,37 @@ function run(cfg, prices, funding, feargreed) {
 
     pf.mark(closes, d);
 
+    // V11: realizovaná volatilita portfolia jen z UZAVŘENÝCH dní (bez lookaheadu a bez
+    // dnešního výnosu — jinak by kill switch byl procyklický). Škáluje se jí velikost pozic.
+    let realizedVol = cfg.TARGET_VOL;
+    if (dailyRets.length >= 2) {
+      const w = dailyRets.slice(-cfg.VOL_LOOKBACK);
+      const m = w.reduce((a, b) => a + b, 0) / w.length;
+      const v = w.reduce((a, b) => a + (b - m) ** 2, 0) / (w.length - 1);
+      realizedVol = Math.sqrt(Math.max(v, 0)) * Math.sqrt(365);
+    }
+    if (!Number.isFinite(realizedVol) || realizedVol <= 0) realizedVol = cfg.TARGET_VOL;
+    pf.riskScalar = Math.min(cfg.RISK_SCALAR_MAX, Math.max(cfg.RISK_SCALAR_MIN, cfg.TARGET_VOL / realizedVol));
+    const killLim = Math.min(cfg.KILL_DD_MAX, Math.max(cfg.KILL_DD_MIN, cfg.KILL_VOL_MULT * realizedVol));
+    // dnešní výnos zaznamenat až po výpočtu volatility — pro příští den
+    if (prevEq !== null) dailyRets.push(pf.equity / prevEq - 1);
+    prevEq = pf.equity;
+
     // Jistič: po kill switchi pauza, pak pokračování
     if (pausedUntil) {
       if (d < pausedUntil) continue;
       pausedUntil = null;
     }
 
-    // Kill switch: max drawdown -> zavřít vše, reset maxima, pauza
-    if (pf.equity <= pf.peak * (1 + cfg.MAX_DRAWDOWN)) {
+    // Kill switch: drawdown úměrný realizované volatilitě -> zavřít vše, reset maxima, pauza
+    if (pf.equity <= pf.peak * (1 - killLim)) {
       for (const p of [...pf.positions]) pf.close(p, closes, d, "kill switch (max drawdown)");
       kills.push(d);
       pf.mark(closes, d);
       pf.peak = pf.equity; // nové high-water mark po jističi
       pf.peakDate = d;
       pausedUntil = addDays(d, cfg.KILL_PAUSE_DAYS);
-      events.push(`${d}: KILL SWITCH — pokles ${cfg.MAX_DRAWDOWN * 100} % od maxima, pauza ${cfg.KILL_PAUSE_DAYS} dni`);
+      events.push(`${d}: KILL SWITCH — pokles ${(killLim * 100).toFixed(1)} % od maxima (realizovana vol ${(realizedVol * 100).toFixed(0)} %), pauza ${cfg.KILL_PAUSE_DAYS} dni`);
       continue;
     }
 
@@ -128,7 +146,7 @@ function run(cfg, prices, funding, feargreed) {
         if (o.action !== "open") continue;
         if (pf.positionFor(o.strategy, o.asset)) continue;
         let cost = 0;
-        for (const [, usd, side] of o.legs) if (side > 0) cost += usd;
+        for (const [, usd, side] of o.legs) if (side > 0) cost += usd * (pf.riskScalar || 1);
         if (cost > pf.cash) {
           events.push(`${d}: nedostatek hotovosti pro ${o.strategy} ${o.asset} (${cost.toFixed(0)} > ${pf.cash.toFixed(0)})`);
           continue;

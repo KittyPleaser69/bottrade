@@ -178,8 +178,20 @@ module.exports = {
 
   // Risk limity
   DAILY_LOSS_LIMIT: -0.015,
-  MAX_DRAWDOWN: -0.10,
+  MAX_DRAWDOWN: -0.10,           // (V11: nahrazeno vol-scaled kill switchem, viz KILL_*)
   KILL_PAUSE_DAYS: 30,           // po kill switchi pauza, pak pokračování
+
+  // V11 — nadčasový risk management (vol-scaled, bez pevných prahů):
+  //  - pozice se škálují vůči cílové volatilitě portfolia (v krizi menší, v klidu větší)
+  //  - kill switch spouští při drawdownu úměrném realizované volatilitě, ne pevných -10 %
+  TARGET_VOL: 0.25,              // cílová anualizovaná volatilita portfolia
+  VOL_LOOKBACK: 20,              // okno realizované volatility (dny)
+  RISK_SCALAR_MIN: 0.25,         // dolní mez škálování pozic
+  RISK_SCALAR_MAX: 1.5,          // horní mez škálování pozic
+  KILL_VOL_MULT: 1.0,            // kill při drawdownu > 1.0 × realizovaná vol
+  KILL_DD_MIN: 0.15,             // dolní mez kill thresholdu
+  KILL_DD_MAX: 0.35,             // horní mez kill thresholdu
+  MOM_TREND_FILTER: true,        // momentum long jen nad vlastní EMA200 (ochrana proti momentum-crashům)
 
   // Shorty — jen v potvrzeném downtrendu (EMA200 musí klesat)
   SHORT_TREND_DAYS: 20,

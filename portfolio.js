@@ -11,6 +11,7 @@ class Portfolio {
     this.peakDate = null;
     this.curve = [];
     this._sid = 1;
+    this.riskScalar = 1;
   }
 
   positionFor(strategy, asset) {
@@ -35,7 +36,7 @@ class Portfolio {
     for (const [asset, usd, side, kind] of order.legs) {
       const c = closes[asset];
       const px = c * (1 + this.cfg.SLIPPAGE * side);
-      const qty = (usd / px) * side;
+      const qty = (usd / px) * side * (this.riskScalar || 1);
       const fee = Math.abs(qty) * px * this.feePct(kind);
       const fxfee = this.fxFee(asset, qty * px);
       this.cash -= qty * px + fee + fxfee;

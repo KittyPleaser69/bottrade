@@ -118,14 +118,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // FX kurzy (denní close) z Yahoo pro přepočet zahraničních akcií na USD
 async function getFx(symbols, start, end) {
-  const endPrev = new Date(Date.parse(end) - 86400000).toISOString().slice(0, 10);
+  const endPrev = new Date(Date.parse(end) - 3 * 86400000).toISOString().slice(0, 10);
+  const startMax = new Date(Date.parse(start) + 3 * 86400000).toISOString().slice(0, 10);
   const out = {};
   for (const s of symbols) {
     const f = path.join(DATA_DIR, `fx_${s.replace(/[^A-Za-z0-9]/g, "")}.json`);
     let rows = null;
     if (fs.existsSync(f)) {
       const cached = JSON.parse(fs.readFileSync(f, "utf8"));
-      if (cached.length && cached[0].date <= start && cached[cached.length - 1].date >= endPrev) rows = cached;
+      if (cached.length && cached[0].date <= startMax && cached[cached.length - 1].date >= endPrev) rows = cached;
     }
     if (!rows || !rows.length) {
       for (let attempt = 0; attempt < 4; attempt++) {
@@ -147,7 +148,9 @@ async function getFx(symbols, start, end) {
 // Akcie/ETF: Yahoo primárně (split-adjusted), Stooq jen jako záloha pro US tickery.
 // Při hromadném stahování jsou nutné pauzy mezi požadavky a retry (Yahoo rate limituje).
 async function getStockPrices(symbols, start, end) {
-  // tolerance 3 dny: poslední svíčka je páteční, END může být víkend
+  // tolerance 3 dny: poslední svíčka je páteční a END může být víkend.
+  // POZOR: nevyžadujeme cached[0].date <= start — IPO/spin-offy (např. DTG.DE, ENR.DE)
+  // mají data legitimně až od data vstupu na burzu, první svíčka tak může být mnohem pozdější.
   const endPrev = new Date(Date.parse(end) - 3 * 86400000).toISOString().slice(0, 10);
   const out = {};
   for (const s of symbols) {
@@ -155,23 +158,29 @@ async function getStockPrices(symbols, start, end) {
     let rows = null;
     if (fs.existsSync(f)) {
       const cached = JSON.parse(fs.readFileSync(f, "utf8"));
-      if (cached.length && cached[0].date <= start && cached[cached.length - 1].date >= endPrev) {
+      if (cached.length && cached[cached.length - 1].date >= endPrev) {
         rows = cached.filter(r => r.date >= start && r.date < end);
       }
     }
     if (!rows || !rows.length) {
       let err = new Error("bez dat");
-      for (let attempt = 0; attempt < 4; attempt++) {
+      for (let attempt = 0; attempt < 5; attempt++) {
         try {
           const r = await fetchStockYahoo(s, start, end);
           if (r.length) { rows = r; break; }
           err = new Error("prazdna data");
+          break; // symbol existuje, ale nemá historii -> dál nezkoušet
         } catch (e) {
           err = e;
-          await sleep(600 * (attempt + 1));
+          const status = String(e.message);
+          // delisted/neexistuje (404/400) i chyba připojení (fetch failed) -> dál nezkoušet
+          if (status.includes("404") || status.includes("400") || status.includes("fetch failed")) break;
+          // 403/429 = rate limit -> delší pauza, jinak krátký backoff
+          const wait = (status.includes("403") || status.includes("429")) ? 6000 : 1200 * (attempt + 1);
+          await sleep(wait);
         }
       }
-      if (!rows && !s.includes(".")) {
+      if (!rows && !s.includes(".") && !String(err.message).includes("404") && !String(err.message).includes("fetch failed")) {
         try {
           const r = await fetchStockStooq(s, start, end);
           if (r.length) rows = r;
@@ -183,9 +192,9 @@ async function getStockPrices(symbols, start, end) {
       } else {
         console.log(`  ${s}: nedostupne (${err.message}) — vynechano`);
       }
+      await sleep(1000); // šetrnost k veřejným API — pauza jen po síťovém požadavku
     }
     out[s] = rows || [];
-    await sleep(200); // šetrnost k veřejným API
   }
   return out;
 }
@@ -331,16 +340,26 @@ function cacheLoad(key, start, end) {
   if (!fs.existsSync(f)) return null;
   const endPrev = new Date(Date.parse(end) - 86400000).toISOString().slice(0, 10);
   const cached = JSON.parse(fs.readFileSync(f, "utf8"));
-  if (cached.length && cached[0].date <= start && cached[cached.length - 1].date >= endPrev) {
+  // nevyžadujeme cached[0].date <= start — páry/aktiva s pozdějším startem (IPO, nové páry)
+  if (cached.length && cached[cached.length - 1].date >= endPrev) {
     return cached.filter(r => r.date >= start && r.date < end);
   }
   return null;
 }
 
 async function getFutures(syms, start, end) {
+  // kontrakty končí expirací (před END) a začínají až krátce před ní (listing),
+  // takže cache je platná, když je neprázdná — historie kontraktu se nemění
   const out = {};
   for (const sym of syms) {
-    let rows = cacheLoad(sym, start, end);
+    const f = cachePath(sym);
+    let rows = null;
+    if (fs.existsSync(f)) {
+      const cached = JSON.parse(fs.readFileSync(f, "utf8"));
+      if (cached.length) {
+        rows = cached.filter(r => r.date >= start && r.date < end);
+      }
+    }
     if (!rows) {
       try {
         rows = await fetchFuturesKlines(sym, start, end);

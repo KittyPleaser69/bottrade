@@ -355,8 +355,9 @@ class Momentum {
       this.ret[a] = r;
     }
     this.ema200 = {};
-    for (const a of cfg.MOM_SHORT_ASSETS) {
-      this.ema200[a] = ema(prices[a].map(r => r.c), 200);
+    const trendAssets = cfg.MOM_TREND_FILTER ? cfg.MOM_ASSETS : [];
+    for (const a of new Set([...trendAssets, ...cfg.MOM_SHORT_ASSETS])) {
+      if (prices[a]) this.ema200[a] = ema(prices[a].map(r => r.c), 200);
     }
     this.nextRebalance = null;
   }
@@ -371,7 +372,12 @@ class Momentum {
       .map(a => ({ a, r: this.ret[a][i] }))
       .filter(x => x.r !== null && Number.isFinite(x.r))
       .sort((x, y) => y.r - x.r);
-    const top = ranked.slice(0, this.cfg.MOM_TOP).filter(x => x.r > 0).map(x => x.a);
+    const longCandidates = this.cfg.MOM_TREND_FILTER
+      ? ranked.filter(x => Number.isFinite(this.ema200[x.a]?.[i]) && this.prices[x.a][i].c > this.ema200[x.a][i])
+      : ranked;
+    const top = longCandidates.slice(0, this.cfg.MOM_TOP)
+      .filter(x => x.r > 0)
+      .map(x => x.a);
     const bottom = this.cfg.MOM_SHORT
       ? ranked.slice(-this.cfg.MOM_BOTTOM)
         .filter(x => x.r < this.cfg.MOM_SHORT_MIN_RET)
