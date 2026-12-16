@@ -195,6 +195,7 @@ skutečný test by byl walk-forward (trénink 2020–2023, slepý běh 2024–20
   zatím nesplňuje (detaily v `docs/EXPERIMENTY.md`).
 
 Srovnání všech experimentálních běhů: `docs/EXPERIMENTY.md`.
+Rozbor ročních výsledků V11 (příčiny propadů + návrhy na zlepšení): `docs/V11_ROCNI_ROZBOR.md`.
 
 ## Výstupy
 
@@ -205,6 +206,7 @@ Srovnání všech experimentálních běhů: `docs/EXPERIMENTY.md`.
 - `output_v11/` — archiv běhu V11 (equity.csv, trades.csv, run_log.txt)
 - `docs/EXPERIMENTY.md` — srovnání všech experimentálních běhů
 - `docs/BENCHMARK.md` — srovnání V10/V11 s trhem (SPY/QQQ/NVDA/BTC buy-and-hold) + audit alfa a návrh změn
+- `docs/V11_ROCNI_ROZBOR.md` — roční rozbor V11: příčiny propadů (drawdowny, PnL po strategiích) a návrhy na zlepšení
 
 ## Známé limity
 
